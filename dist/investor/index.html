@@ -270,8 +270,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 .land__spec{background:var(--forest-800);padding:var(--s-4)}
 .land__spec b{display:block;font-family:var(--font-display);font-size:26px;color:var(--gold-500);line-height:1.1}
 .land__spec span{font-size:13px;color:rgba(255,255,255,.68)}
-.map-schema{margin-top:var(--s-4);border-radius:var(--r-lg);overflow:hidden;background:var(--forest-800);border:1px solid rgba(45,106,79,.6)}
-.map-schema text{font-family:var(--font-body);font-size:11px;fill:rgba(255,255,255,.75)}
+.ops-note{margin-top:var(--s-4);font-size:15px;font-weight:600;color:var(--court-500)}
 
 /* =========================================================
    MODÈLE — accès digital
@@ -311,6 +310,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 .pack li{display:flex;gap:var(--s-2);align-items:flex-start}
 .pack li svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;stroke:var(--court-500)}
 .pack--featured li svg{stroke:var(--gold-500)}
+.community{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;margin-top:var(--s-5);padding:var(--s-4) var(--s-5);border-radius:var(--r-lg);background:var(--forest-800);color:var(--white);text-decoration:none;transition:var(--t)}
+.community:hover{transform:translateY(-2px)}
+.community b{font-family:var(--font-display);font-size:30px;line-height:1;color:var(--gold-500)}
+.community span{flex:1;min-width:220px;font-size:15px}
+.community em{font-style:normal;font-weight:700;color:var(--gold-500);white-space:nowrap}
 .guarantees{display:grid;gap:var(--s-3);margin-top:var(--s-6)}
 @media(min-width:800px){.guarantees{grid-template-columns:repeat(4,1fr)}}
 .guarantee{display:flex;gap:var(--s-3);align-items:center;font-size:14px;font-weight:600;padding:var(--s-4);border-radius:var(--r-md);background:var(--stone-100);color:var(--ink-900)}
@@ -320,7 +324,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
    ROADMAP
    ========================================================= */
 .timeline{display:grid;gap:var(--s-3);position:relative}
-@media(min-width:900px){.timeline{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:900px){.timeline{grid-template-columns:repeat(5,1fr)}}
 .tl{position:relative;padding:var(--s-5) var(--s-4);border-radius:var(--r-lg);background:rgba(27,67,50,.45);border:1px solid rgba(45,106,79,.6)}
 .tl__year{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1;color:var(--white)}
 .tl__state{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:var(--r-full);margin:var(--s-2) 0 var(--s-3);background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
@@ -329,6 +333,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 .tl--now .tl__state{background:var(--gold-500);color:var(--ink-900)}
 .tl ul{list-style:none;display:grid;gap:6px;font-size:13px;color:rgba(255,255,255,.76)}
 .tl li{padding-left:14px;position:relative}
+.tl a{color:var(--gold-500)}
 .tl li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold-500)}
 
 /* =========================================================
@@ -352,19 +357,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 .person__role{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-500);margin-bottom:6px}
 
 /* =========================================================
-   SOURCES
-   ========================================================= */
-.sources{display:grid;gap:var(--s-3)}
-@media(min-width:800px){.sources{grid-template-columns:repeat(2,1fr)}}
-.source{display:flex;gap:var(--s-3);padding:var(--s-4);border-radius:var(--r-md);background:var(--white);border:1px solid var(--stone-300);text-decoration:none;color:var(--ink-900);transition:var(--t)}
-.source:hover{border-color:var(--court-500);transform:translateY(-2px)}
-.source__kind{flex-shrink:0;width:40px;height:40px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;background:rgba(0,138,76,.1)}
-.source__kind svg{width:20px;height:20px;stroke:var(--court-500)}
-.source b{display:block;font-size:15px}
-.source span{font-size:13px;color:var(--ink-500)}
-.updated{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--ink-500);margin-top:var(--s-3)}
-
-/* =========================================================
    CONTACT & FOOTER
    ========================================================= */
 .contact{text-align:center;position:relative;overflow:hidden}
@@ -376,6 +368,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 .footer{padding:var(--s-6) 0;background:var(--forest-950);border-top:1px solid rgba(45,106,79,.4);font-size:12px;color:rgba(255,255,255,.5)}
 .footer__inner{display:flex;flex-wrap:wrap;gap:var(--s-3);justify-content:space-between;align-items:center}
 .footer a{color:rgba(255,255,255,.7)}
+.footer__sources{flex-basis:100%;margin:0;font-size:11px;color:rgba(255,255,255,.38)}
+.footer__sources a{color:rgba(255,255,255,.5);text-decoration:none}
+.footer__sources a:hover{text-decoration:underline}
 
 /* Apparition au scroll */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
@@ -451,7 +446,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
     </div>
     <figure class="project__media reveal">
       <img src="../img/achilleon-playing-padel.png" alt="Statue d'Achille au padel, Corfou" loading="lazy">
-      <figcaption class="project__quote" data-i18n-html="project_quote">« Achilleon was one of the first padel players of history. »<b>— Sam Altman (clin d'œil)</b></figcaption>
+      <figcaption class="project__quote" data-i18n-html="project_quote">« Achilleon was one of the first padel players of history. » 😉</figcaption>
     </figure>
   </div>
 </section>
@@ -548,33 +543,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 <section class="section section--deep" id="terrain">
   <div class="container land">
     <div class="reveal">
-      <span class="eyebrow" data-i18n="land_eyebrow">Le terrain · Alikes Potamou</span>
-      <h2 class="h-section" data-i18n-html="land_title">À l'entrée de Corfou, <em>entre ville, port et mer</em></h2>
-      <p class="lead" data-i18n="land_lead">Un emplacement au cœur du développement de l'île : à 3 km du centre historique, près de la future marina et d'un futur complexe sportif public, à 50 m de la mer.</p>
+      <span class="eyebrow" data-i18n="land_eyebrow">Le terrain · en cours de sélection</span>
+      <h2 class="h-section" data-i18n-html="land_title">Un terrain <em>à 15 minutes de la ville</em></h2>
+      <p class="lead" data-i18n="land_lead">Nous recherchons un terrain constructible à 15 minutes maximum de Corfou-ville, facile d'accès pour les résidents comme pour les visiteurs. Le choix sera arrêté en 2027.</p>
       <div class="land__specs" id="landSpecs" style="margin-top:var(--s-6)"></div>
-      <div class="map-schema" aria-hidden="true">
-        <svg viewBox="0 0 520 220" role="img">
-          <rect width="520" height="220" fill="#12351F"/>
-          <path d="M0 170 C120 150 200 190 300 175 S470 150 520 160 V220 H0Z" fill="#1E4F6E" opacity=".75"/>
-          <path d="M330 0 C320 60 345 110 330 175" stroke="#4A90C8" stroke-width="6" fill="none" opacity=".8"/>
-          <line x1="0" y1="120" x2="520" y2="105" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="10 6"/>
-          <rect x="230" y="70" width="70" height="40" rx="4" fill="rgba(245,197,24,.18)" stroke="#F5C518" stroke-width="2"/>
-          <circle cx="265" cy="90" r="5" fill="#F5C518"/>
-          <circle cx="60" cy="112" r="6" fill="#fff"/>
-          <circle cx="420" cy="165" r="6" fill="#4A90C8" stroke="#fff" stroke-width="2"/>
-          <circle cx="160" cy="60" r="6" fill="#24A866" stroke="#fff" stroke-width="2"/>
-          <text x="236" y="62" id="mapClub">Padel Academy</text>
-          <text x="40" y="100" id="mapTown">Corfou centre · 3 km</text>
-          <text x="380" y="195" id="mapMarina">Future marina · 1 km</text>
-          <text x="110" y="45" id="mapSport">Futur complexe sportif</text>
-          <text x="340" y="30" id="mapRiver">Rivière · ponton</text>
-          <text x="20" y="205" id="mapSea">Mer Ionienne · 50 m</text>
-        </svg>
-      </div>
     </div>
     <div class="reveal">
       <div class="grid grid--2" id="landAdvantages"></div>
-      <p class="chart-src" style="margin-top:var(--s-4)" data-i18n="land_note">Schéma de situation indicatif, non à l'échelle. Plans, cadastre et étude d'urbanisme disponibles sur demande.</p>
+      <p class="chart-src" style="margin-top:var(--s-4)" data-i18n="land_note">Chaque site est étudié avec nos avocats, architectes et la mairie avant toute décision.</p>
     </div>
   </div>
 </section>
@@ -590,6 +566,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
       <p class="lead" data-i18n="model_lead">La location des terrains constitue le socle. Elle est complétée par l'académie, les événements et la restauration, qui lissent la saisonnalité touristique.</p>
     </div>
     <div class="grid grid--4 reveal" id="opsStats"></div>
+    <p class="ops-note reveal" data-i18n="ops_note">10 mois d'occupation en extérieur grâce au climat méditerranéen, et jusqu'à 12 mois avec des terrains couverts.</p>
     <div class="grid grid--2" style="margin-top:var(--s-6);align-items:start">
       <div class="reveal">
         <h3 class="h-card" style="font-size:22px;margin-bottom:var(--s-4)" data-i18n="revenue_title">Sources de revenus</h3>
@@ -635,6 +612,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
       <span class="eyebrow" data-i18n="packs_eyebrow">3 packs investisseurs</span>
       <h3 class="h-section" style="font-size:clamp(26px,4vw,38px)" data-i18n-html="packs_title">Plus qu'un rendement : <em>rejoignez la communauté</em></h3>
     </div>
+    <a class="community reveal" id="community" target="_blank" rel="noopener"></a>
     <div class="grid grid--3 reveal" id="packs" style="margin-top:var(--s-5)"></div>
     <div class="guarantees reveal" id="guarantees"></div>
 
@@ -687,21 +665,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
 </section>
 
 <!-- =========================================================
-     SOURCES & OUTILS
-     ========================================================= -->
-<section class="section section--light" id="sources">
-  <div class="container">
-    <div class="section__head reveal">
-      <span class="eyebrow" data-i18n="sources_eyebrow">Sources &amp; outils de suivi</span>
-      <h2 class="h-section" data-i18n-html="sources_title">Des chiffres <em>vérifiables</em></h2>
-      <p class="lead" data-i18n="sources_lead">Toutes les données de cette page proviennent de sources publiques. Voici les outils pour suivre l'évolution du marché du padel et de la fréquentation de Corfou.</p>
-      <div class="updated" id="updatedAt"></div>
-    </div>
-    <div class="sources reveal" id="sourcesList"></div>
-  </div>
-</section>
-
-<!-- =========================================================
      CONTACT
      ========================================================= -->
 <section class="section section--deep contact" id="contact">
@@ -709,7 +672,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
   <div class="container contact__box reveal">
     <span class="eyebrow" data-i18n="contact_eyebrow">Parlons-en</span>
     <h2 class="h-section" data-i18n-html="contact_title">Capitalisez sur le padel <em>et la Méditerranée</em></h2>
-    <p class="lead" style="margin:0 auto" data-i18n="contact_lead">Recevez le dossier complet (business plan, plans du terrain, statuts) et organisons une visite du site à Corfou.</p>
+    <p class="lead" style="margin:0 auto" data-i18n="contact_lead">Recevez le dossier complet (business plan, statuts) et venez nous rencontrer à Corfou.</p>
     <div class="contact__ctas">
       <a class="btn btn--gold" id="ctaWhatsapp" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>
@@ -726,6 +689,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
   <div class="container footer__inner">
     <span id="footerLegal"></span>
     <a href="../" data-i18n="footer_back">← Retour au site</a>
+    <p class="footer__sources" id="footerSources"></p>
   </div>
 </footer>
 
@@ -795,7 +759,7 @@ const CONFIG = {
     pricingSource: { label: { fr:'Miraggio Thermal Spa Resort, tarifs 2026 ; moyennes européennes 2025–2026', en:'Miraggio Thermal Spa Resort, 2026 rates; European averages 2025–2026' }, url: 'https://www.miraggio.gr/media/h5tdlhbu/tennis-padel-menu-2026.pdf' }
   },
   operations: { courts: 6, hours: '8h → 0h', days: '7/7', highSeasonMonths: 7, highOccupancy: 60, lowSeasonMonths: 3, lowOccupancy: 30, staff: 3, coaches: 2 },
-  land: { area: '≈ 2 000 m²', budget: 500000, toCenter: '3 km', toAirport: '8 min', toSea: '50 m' },
+  land: { area: '≈ 2 000 m²', budget: 500000, toCenter: '15 min', selectionYear: 2027 },
   funding: {
     propco: { total: 500000, parts: [ { key: 'founders_bank', value: 500000 } ] },
     opco: { total: 550000, parts: [ { key: 'partners', value: 300000 }, { key: 'founders', value: 50000 }, { key: 'bank_grants', value: 200000 } ] }
@@ -805,6 +769,7 @@ const CONFIG = {
     { key: 'leader', ticket: 50000, rate: 9, featured: true },
     { key: 'founder', ticket: 100000, rate: 10, plus: true }
   ],
+  community: { members: 75, url: 'https://chat.whatsapp.com/BVURSggE1k26oOTlMDVfeh?mode=gi_t' },
   colors: { founders_bank: '#D26E45', partners: '#D9AE14', founders: '#24A866', bank_grants: '#4A90C8' }
 };
 
@@ -827,7 +792,7 @@ const TRANSLATIONS = {
     project_eyebrow:'Le projet',
     project_title:'Sport, lifestyle <em>&amp; événements</em>',
     project_lead:"Padel Academy Corfu réunit 6 terrains panoramiques et un véritable lieu de vie : bar-restaurant, fitness, spa, coworking et espace séminaire. Le club vise à la fois les résidents, les touristes premium et les groupes d'entreprises.",
-    project_quote:'« Achilleon was one of the first padel players of history. »<b>— Sam Altman (clin d\'œil)</b>',
+    project_quote:'« Achilleon was one of the first padel players of history. » 😉',
     amenities:['6 terrains panoramiques','Proshop','Bar &amp; restaurant','Fitness &amp; gym','Spa','Coworking &amp; séminaires','Villa 30 hôtes · phase 2028'],
     pillars:[
       ['Accessible','Locaux comme touristes, débutants comme compétiteurs.'],
@@ -839,9 +804,9 @@ const TRANSLATIONS = {
     corfu_lead:"L'aéroport de Corfou a accueilli 4,6 millions de passagers en 2025, un record. Beaucoup viennent de pays où le padel est déjà bien installé : Royaume-Uni, Italie, France, Pays-Bas. L'île offre un climat qui permet de jouer 10 mois par an.",
     reasons:[
       ['plane','{air}','passagers aériens en {airYear} ({airGrowth} sur un an)'],
-      ['boat','{cruise}','croisiéristes en {cruiseYear}, plus d\'un million attendu en 2026'],
+      ['boat','+1 M','croisiéristes par an en 2026 ({cruise} en {cruiseYear})'],
       ['clock','{paris}','de vol depuis Paris, {italy} depuis l\'Italie'],
-      ['sun','10 mois','d\'exploitation possible grâce au climat méditerranéen']
+      ['sun','10 mois','de jeu en extérieur grâce au climat méditerranéen, 12 mois avec des terrains couverts']
     ],
     chart_air_title:"Passagers à l'aéroport de Corfou (CFU)", chart_air_sub:'Total annuel (arrivées + départs). Déjà {ytd} sur janv.–oct. {ytdYear}, soit {ytdGrowth}.',
     chart_month_title:'Saisonnalité mensuelle', month_sub:'Passagers par mois en {year} : la saison haute dure de mai à octobre',
@@ -873,20 +838,17 @@ const TRANSLATIONS = {
       ['hotel','Aeolos Beach Resort','Installations tennis et padel « Eco Vision » pour la clientèle du resort.']
     ],
     tag_public:'Public', tag_hotel:'Hôtel',
-    land_eyebrow:'Le terrain · Alikes Potamou',
-    land_title:"À l'entrée de Corfou, <em>entre ville, port et mer</em>",
-    land_lead:"Un emplacement au cœur du développement de l'île : à 3 km du centre historique, entre le port de Corfou et un futur complexe sportif public, à 50 m de la mer.",
-    land_specs:[['area','surface ciblée, en zone urbanisée'],['budget','budget foncier (PropCo)'],['toCenter','du centre historique'],['toAirport','de l\'aéroport']],
+    land_eyebrow:'Le terrain · en cours de sélection',
+    land_title:'Un terrain <em>à 15 minutes de la ville</em>',
+    land_lead:"Nous recherchons un terrain constructible à 15 minutes maximum de Corfou-ville, facile d'accès pour les résidents comme pour les visiteurs. Le choix sera arrêté en 2027.",
+    land_specs:[['area','surface recherchée'],['budget','budget foncier (PropCo)'],['toCenter','maximum de Corfou-ville'],['selection','choix du terrain']],
     land_adv:[
-      ['eye','Visibilité maximale','En façade de la route principale, sur les flux d\'entrée et de sortie de la ville et du port.'],
-      ['anchor','Synergie portuaire','Proche du port de Corfou, où le futur Mega Yacht Marina (jusqu\'à 410 bateaux) attirera une clientèle aisée de passage.'],
-      ['trophy','Complexe sportif voisin','Un futur grand complexe sportif public : trafic, événements et partenariats.'],
-      ['boat','Accès par bateau','Rivière avec ponton possible : une arrivée en bateau unique à Corfou, idéale pour les VIP.'],
-      ['check','Constructible','Terrain en zone urbanisée (« εντός οικισμού ») ; architectes et mairie déjà consultés.'],
-      ['sun','Plat et orienté sud','Facile à aménager, ensoleillé toute l\'année, à 50 m des plages.']
+      ['clock','Proche de la ville','15 minutes maximum du centre, du port et des principaux hôtels.'],
+      ['eye','Visible et accessible','Sur un axe passant, avec stationnement, pour capter résidents et visiteurs.'],
+      ['check','Constructible','Zone constructible, hors zone protégée, validée avec avocats, architectes et mairie.'],
+      ['sun','Plat et ensoleillé','Facile à aménager, avec la place pour des terrains couverts.']
     ],
-    land_note:"Schéma de situation indicatif, non à l'échelle. Plans, cadastre et étude d'urbanisme disponibles sur demande.",
-    map:{ club:'Padel Academy', town:'Corfou centre · 3 km', marina:'Port · future marina', sport:'Futur complexe sportif', river:'Rivière · ponton', sea:'Mer Ionienne · 50 m' },
+    land_note:'Chaque site est étudié avec nos avocats, architectes et la mairie avant toute décision.',
     model_eyebrow:'Modèle économique',
     model_title:'Des revenus <em>diversifiés</em> sur 10 mois',
     model_lead:"La location des terrains constitue le socle. Elle est complétée par l'académie, les événements et la restauration, qui lissent la saisonnalité touristique.",
@@ -896,6 +858,7 @@ const TRANSLATIONS = {
       ['high','d\'occupation visée en haute saison ({m} mois)'],
       ['low','d\'occupation visée en basse saison ({m} mois)']
     ],
+    ops_note:"10 mois d'occupation en extérieur grâce au climat méditerranéen, et jusqu'à 12 mois avec des terrains couverts.",
     revenue:[
       ['Location des terrains','Le socle : tarifs heures creuses et heures pleines.'],
       ['Membres &amp; abonnements','Résidents et expatriés à l\'année.'],
@@ -924,6 +887,7 @@ const TRANSLATIONS = {
     funding_rows:{ propco:'PropCo · terrain', opco:'OpCo · construction &amp; matériel' },
     packs_eyebrow:'3 packs investisseurs',
     packs_title:'Plus qu\'un rendement : <em>rejoignez la communauté</em>',
+    community_text:'Notre groupe WhatsApp réunit déjà plus de {n} membres actifs qui réservent régulièrement des cours.', community_cta:'Rejoindre le groupe →',
     pack_names:{ discovery:'Discovery', leader:'Leader', founder:'Founder' },
     pack_rate:'{rate} % par an · horizon 3 à 5 ans',
     pack_featured:'Le plus choisi',
@@ -933,18 +897,17 @@ const TRANSLATIONS = {
       founder:['Naming de la boardroom','Statut de membre fondateur','Séjour VIP et visites exclusives']
     },
     from:'à partir de',
-    guarantees:['Contrat notarié en France','Garantie immobilière tangible','Reporting trimestriel et accès aux AG','Visites exclusives, séjour VIP inclus'],
+    guarantees:['Contrat notarié en France ou en Grèce','Garantie immobilière tangible','Reporting trimestriel et accès aux AG','Visites exclusives, séjour VIP inclus'],
     profile_eyebrow:'Profil recherché', profile_title:'Des partenaires stratégiques plutôt qu\'opérationnels',
     profile_text:"Nous recherchons des partenaires qui apportent un réseau local, une crédibilité dans l'entreprise ou le sport, des connexions stratégiques (immobilier, hôtellerie, collectivités) et une présence dans la communauté. Ils n'interviennent pas dans la gestion quotidienne : ils conseillent et ouvrent des portes.",
     roadmap_eyebrow:'Feuille de route', roadmap_title:"De l'installation <em>à l'inauguration</em>",
     state:{ done:'Réalisé', now:'En cours', next:'À venir' },
     timeline:[
       ['2023','done',['Installation à Corfou','Sourcing des partenaires : avocats, comptables']],
-      ['2024','done',['Création de Kerkyra Work &amp; Play IKE','Activité séminaires lancée : 5 groupes accueillis']],
-      ['2025','done',['Communication de pré-lancement (site, réseaux, presse)','Développement de la communauté francophone','Choix du terrain']],
-      ['2026','now',['Tour de table investisseurs','Achat du terrain et permis de construire','Subventions Greece 2.0 et accord bancaire']],
-      ['2027','next',['Construction et recrutement (gérant, coachs, accueil)','Inauguration et tournoi d\'ouverture','Séminaires Work &amp; Padel, tournoi P500']],
-      ['2028','next',['Villa pour accueillir tournois pro et séminaires']]
+      ['2024','done',['Création de Kerkyra Work &amp; Play IKE','Lancement des activités de séminaires professionnels · <a href="https://kerkyra.fr" target="_blank" rel="noopener">kerkyra.fr</a>']],
+      ['2026','now',['Communication de pré-lancement (site, réseaux, presse)','Développement de la communauté','Tour de table investisseurs','Subventions Greece 2.0 et accord bancaire']],
+      ['2027','next',['Choix et achat du terrain, permis de construire','Construction','Recrutement (gérant, coachs, accueil)']],
+      ['2028','next',['Inauguration et tournoi d\'ouverture','Premier séminaire Work &amp; Padel','Accueil tournoi P500','Accueil de séminaires dédiés au padel · Work &amp; Padel','Villa pour accueillir tournois pro et séminaires']]
     ],
     risks_eyebrow:'Gestion des risques', risks_title:'Des risques identifiés, <em>des réponses concrètes</em>',
     level:{ high:'Élevé', med:'Moyen', low:'Faible' },
@@ -962,22 +925,20 @@ const TRANSLATIONS = {
       ['CD','Co-fondatrice','Constance Decré','Co-dirige Kerkyra Work &amp; Play. Opérations, événements et relation client.'],
       ['SJ','Head ambassador','Sébastien Jolly','Professeur d\'EPS (CAPEPS), BE2 tennis, DFMP padel. Ancien pro de tennis (150e français), 12 fois champion de Champagne, ambassadeur Head.']
     ],
-    sources_eyebrow:'Sources &amp; outils de suivi', sources_title:'Des chiffres <em>vérifiables</em>',
-    sources_lead:"Toutes les données de cette page proviennent de sources publiques. Voici les outils pour suivre l'évolution du marché du padel et de la fréquentation de Corfou.",
-    updated:'Données mises à jour le {date}',
+    sources_label:'Sources :', updated:'données au {date}',
     sources:[
-      ['chart','FIP World Padel Report','Le recensement officiel annuel des terrains, clubs et joueurs par pays (publié chaque octobre).','https://www.padelfip.com/world-padel-report-2025/'],
-      ['chart','Playtomic Global Padel Report','Réservations, taux d\'occupation, revenus et prévisions, réalisé avec Strategy&amp; (PwC).','https://playtomic.com/global-padel-report'],
-      ['news','Padel Business Magazine','L\'actualité économique du padel et les chiffres par pays.','https://padelbusinessmagazine.com'],
-      ['map','Padelsnipe Atlas','Carte en direct des clubs réservables en ligne dans le monde.','https://padelsnipe.com/en/world'],
-      ['map','PadelTerra · Grèce','Annuaire des clubs et terrains de padel en Grèce.','https://padelterra.com/greece/'],
-      ['trend','Google Trends · « padel » en Grèce','L\'évolution de l\'intérêt de recherche pour le padel en Grèce.','https://trends.google.com/trends/explore?geo=GR&q=padel'],
-      ['plane','Aéroport de Corfou · statistiques','Trafic passagers mensuel et par pays d\'origine (Fraport Greece).','https://www.cfu-airport.gr/en/airport-information/traffic-statistics'],
-      ['chart','FFT · statistiques padel France','Licenciés et clubs de padel en France.','https://guidedudirigeant.fft.fr/wp-content/uploads/2026/05/Statistiques-a-lissue-de-lannee-sportive_2025.pdf']
+      ['FIP World Padel Report','https://www.padelfip.com/world-padel-report-2025/'],
+      ['Playtomic Global Padel Report','https://playtomic.com/global-padel-report'],
+      ['Padel Business Magazine','https://padelbusinessmagazine.com'],
+      ['Padelsnipe','https://padelsnipe.com/en/world'],
+      ['PadelTerra Grèce','https://padelterra.com/greece/'],
+      ['Google Trends','https://trends.google.com/trends/explore?geo=GR&q=padel'],
+      ['Aéroport de Corfou','https://www.cfu-airport.gr/en/airport-information/traffic-statistics'],
+      ['FFT','https://guidedudirigeant.fft.fr/wp-content/uploads/2026/05/Statistiques-a-lissue-de-lannee-sportive_2025.pdf']
     ],
     contact_eyebrow:'Parlons-en',
     contact_title:'Capitalisez sur le padel <em>et la Méditerranée</em>',
-    contact_lead:'Recevez le dossier complet (business plan, plans du terrain, statuts) et organisons une visite du site à Corfou.',
+    contact_lead:'Recevez le dossier complet (business plan, statuts) et venez nous rencontrer à Corfou.',
     mail_subject:'Investir dans le 1er club de padel de Corfou – demande du dossier investisseur',
     footer_legal:'© 2026 Padel Academy Corfu · Kerkyra Work &amp; Play IKE · Document non contractuel. Les rendements indiqués sont des objectifs et ne constituent pas une garantie.',
     footer_back:'← Retour au site'
@@ -997,7 +958,7 @@ const TRANSLATIONS = {
     project_eyebrow:'The project',
     project_title:'Sport, lifestyle <em>&amp; events</em>',
     project_lead:'Padel Academy Corfu brings together 6 panoramic courts and a true social hub: bar-restaurant, fitness, spa, coworking and seminar space. The club targets residents, premium tourists and corporate groups alike.',
-    project_quote:'“Achilleon was one of the first padel players of history.”<b>— Sam Altman (tongue in cheek)</b>',
+    project_quote:'“Achilleon was one of the first padel players of history.” 😉',
     amenities:['6 panoramic courts','Pro shop','Bar &amp; restaurant','Fitness &amp; gym','Spa','Coworking &amp; seminars','30-guest villa · 2028 phase'],
     pillars:[
       ['Accessible','Locals and tourists, beginners and competitors.'],
@@ -1009,9 +970,9 @@ const TRANSLATIONS = {
     corfu_lead:'Corfu airport handled a record 4.6 million passengers in 2025. Many come from countries where padel is already well established: the UK, Italy, France, the Netherlands. The climate allows play 10 months a year.',
     reasons:[
       ['plane','{air}','air passengers in {airYear} ({airGrowth} year on year)'],
-      ['boat','{cruise}','cruise passengers in {cruiseYear}, over one million expected in 2026'],
+      ['boat','1M+','cruise passengers a year in 2026 ({cruise} in {cruiseYear})'],
       ['clock','{paris}','flight from Paris, {italy} from Italy'],
-      ['sun','10 months','of operation thanks to the Mediterranean climate']
+      ['sun','10 months','of outdoor play thanks to the Mediterranean climate, 12 months with covered courts']
     ],
     chart_air_title:'Passengers at Corfu airport (CFU)', chart_air_sub:'Annual total (arrivals + departures). Already {ytd} in Jan–Oct {ytdYear}, i.e. {ytdGrowth}.',
     chart_month_title:'Monthly seasonality', month_sub:'Passengers per month in {year}: high season runs from May to October',
@@ -1043,20 +1004,17 @@ const TRANSLATIONS = {
       ['hotel','Aeolos Beach Resort','“Eco Vision” tennis and padel facilities for resort guests.']
     ],
     tag_public:'Public', tag_hotel:'Hotel',
-    land_eyebrow:'The land · Alikes Potamou',
-    land_title:'At the gateway to Corfu, <em>between town, port and sea</em>',
-    land_lead:'A location at the heart of the island\'s development: 3 km from the historic centre, between Corfu port and a future public sports complex, 50 m from the sea.',
-    land_specs:[['area','target plot, inside the settlement'],['budget','land budget (PropCo)'],['toCenter','from the historic centre'],['toAirport','from the airport']],
+    land_eyebrow:'The land · selection in progress',
+    land_title:'A plot <em>15 minutes from town</em>',
+    land_lead:'We are looking for a buildable plot no more than 15 minutes from Corfu town, easy to reach for residents and visitors alike. The final choice will be made in 2027.',
+    land_specs:[['area','target plot size'],['budget','land budget (PropCo)'],['toCenter','max from Corfu town'],['selection','land selection']],
     land_adv:[
-      ['eye','Maximum visibility','Fronting the main road, on the flows in and out of the town and port.'],
-      ['anchor','Port synergy','Close to Corfu port, where the future Mega Yacht Marina (up to 410 boats) will bring affluent visitors.'],
-      ['trophy','Neighbouring sports complex','A future large public sports complex: traffic, events and partnerships.'],
-      ['boat','Arrival by boat','River with a possible pontoon: a boat arrival unique in Corfu, ideal for VIPs.'],
-      ['check','Buildable','Land inside the settlement (“εντός οικισμού”); architects and town hall already consulted.'],
-      ['sun','Flat and south-facing','Easy to develop, sunny all year round, 50 m from the beaches.']
+      ['clock','Close to town','15 minutes maximum from the centre, the port and the main hotels.'],
+      ['eye','Visible and accessible','On a busy road, with parking, to attract residents and visitors.'],
+      ['check','Buildable','Buildable zone, outside protected areas, checked with lawyers, architects and the town hall.'],
+      ['sun','Flat and sunny','Easy to develop, with room for covered courts.']
     ],
-    land_note:'Indicative location sketch, not to scale. Plans, land registry and planning study available on request.',
-    map:{ club:'Padel Academy', town:'Corfu centre · 3 km', marina:'Port · future marina', sport:'Future sports complex', river:'River · pontoon', sea:'Ionian Sea · 50 m' },
+    land_note:'Every site is reviewed with our lawyers, architects and the town hall before any decision.',
     model_eyebrow:'Business model',
     model_title:'<em>Diversified</em> revenue over 10 months',
     model_lead:'Court rental is the foundation. It is complemented by the academy, events and food & beverage, which smooth out tourist seasonality.',
@@ -1066,6 +1024,7 @@ const TRANSLATIONS = {
       ['high','target occupancy in high season ({m} months)'],
       ['low','target occupancy in low season ({m} months)']
     ],
+    ops_note:'10 months of outdoor occupancy thanks to the Mediterranean climate, and up to 12 months with covered courts.',
     revenue:[
       ['Court rental','The foundation: off-peak and peak rates.'],
       ['Members &amp; passes','Year-round residents and expats.'],
@@ -1094,6 +1053,7 @@ const TRANSLATIONS = {
     funding_rows:{ propco:'PropCo · land', opco:'OpCo · construction &amp; equipment' },
     packs_eyebrow:'3 investor packs',
     packs_title:'More than a return: <em>join the community</em>',
+    community_text:'Our WhatsApp group already brings together more than {n} active members who book lessons regularly.', community_cta:'Join the group →',
     pack_names:{ discovery:'Discovery', leader:'Leader', founder:'Founder' },
     pack_rate:'{rate}% per year · 3 to 5-year horizon',
     pack_featured:'Most popular',
@@ -1103,18 +1063,17 @@ const TRANSLATIONS = {
       founder:['Boardroom naming rights','Founding member status','VIP stay and exclusive tours']
     },
     from:'from',
-    guarantees:['Notarised contract in France','Tangible real-estate guarantee','Quarterly reporting and general meetings','Exclusive tours, VIP stay included'],
+    guarantees:['Notarised contract in France or Greece','Tangible real-estate guarantee','Quarterly reporting and general meetings','Exclusive tours, VIP stay included'],
     profile_eyebrow:'Target investor profile', profile_title:'Strategic rather than operational partners',
     profile_text:'We are looking for partners who bring a local network, credibility in business or sport, strategic connections (real estate, hospitality, local government) and a presence in the community. They are not involved in day-to-day operations: they advise and open doors.',
     roadmap_eyebrow:'Roadmap', roadmap_title:'From settling in <em>to opening day</em>',
     state:{ done:'Done', now:'In progress', next:'Upcoming' },
     timeline:[
       ['2023','done',['Settled in Corfu','Sourcing partners: lawyers, accountants']],
-      ['2024','done',['Kerkyra Work &amp; Play IKE incorporated','Seminar business launched: 5 groups hosted']],
-      ['2025','done',['Pre-launch communication (website, social media, press)','Building the French-speaking community','Land selected']],
-      ['2026','now',['Investor round','Land purchase and building permit','Greece 2.0 grants and bank approval']],
-      ['2027','next',['Construction and hiring (manager, coaches, front desk)','Opening ceremony and opening tournament','Work &amp; Padel seminars, P500 tournament']],
-      ['2028','next',['Villa to host pro tournaments and seminars']]
+      ['2024','done',['Kerkyra Work &amp; Play IKE incorporated','Corporate seminar business launched · <a href="https://kerkyra.fr" target="_blank" rel="noopener">kerkyra.fr</a>']],
+      ['2026','now',['Pre-launch communication (website, social media, press)','Building the community','Investor round','Greece 2.0 grants and bank approval']],
+      ['2027','next',['Land selection and purchase, building permit','Construction','Hiring (manager, coaches, front desk)']],
+      ['2028','next',['Opening ceremony and opening tournament','First Work &amp; Padel seminar','Hosting a P500 tournament','Hosting padel-focused seminars · Work &amp; Padel','Villa to host pro tournaments and seminars']]
     ],
     risks_eyebrow:'Risk management', risks_title:'Identified risks, <em>concrete answers</em>',
     level:{ high:'High', med:'Medium', low:'Low' },
@@ -1132,22 +1091,20 @@ const TRANSLATIONS = {
       ['CD','Co-founder','Constance Decré','Co-runs Kerkyra Work &amp; Play. Operations, events and client relations.'],
       ['SJ','Head ambassador','Sébastien Jolly','PE teacher (CAPEPS), BE2 tennis, DFMP padel. Former tennis pro (French no. 150), 12-time Champagne champion, Head ambassador.']
     ],
-    sources_eyebrow:'Sources &amp; tracking tools', sources_title:'<em>Verifiable</em> figures',
-    sources_lead:'All the data on this page comes from public sources. Here are the tools to follow the padel market and Corfu\'s visitor numbers.',
-    updated:'Data updated on {date}',
+    sources_label:'Sources:', updated:'data as of {date}',
     sources:[
-      ['chart','FIP World Padel Report','The official annual census of courts, clubs and players by country (published every October).','https://www.padelfip.com/world-padel-report-2025/'],
-      ['chart','Playtomic Global Padel Report','Bookings, occupancy, revenue and forecasts, produced with Strategy&amp; (PwC).','https://playtomic.com/global-padel-report'],
-      ['news','Padel Business Magazine','Padel business news and country figures.','https://padelbusinessmagazine.com'],
-      ['map','Padelsnipe Atlas','Live map of clubs bookable online worldwide.','https://padelsnipe.com/en/world'],
-      ['map','PadelTerra · Greece','Directory of padel clubs and courts in Greece.','https://padelterra.com/greece/'],
-      ['trend','Google Trends · “padel” in Greece','How search interest in padel is evolving in Greece.','https://trends.google.com/trends/explore?geo=GR&q=padel'],
-      ['plane','Corfu airport · statistics','Monthly passenger traffic and traffic by country of origin (Fraport Greece).','https://www.cfu-airport.gr/en/airport-information/traffic-statistics'],
-      ['chart','FFT · padel statistics France','Padel licence holders and clubs in France.','https://guidedudirigeant.fft.fr/wp-content/uploads/2026/05/Statistiques-a-lissue-de-lannee-sportive_2025.pdf']
+      ['FIP World Padel Report','https://www.padelfip.com/world-padel-report-2025/'],
+      ['Playtomic Global Padel Report','https://playtomic.com/global-padel-report'],
+      ['Padel Business Magazine','https://padelbusinessmagazine.com'],
+      ['Padelsnipe','https://padelsnipe.com/en/world'],
+      ['PadelTerra Greece','https://padelterra.com/greece/'],
+      ['Google Trends','https://trends.google.com/trends/explore?geo=GR&q=padel'],
+      ['Corfu airport','https://www.cfu-airport.gr/en/airport-information/traffic-statistics'],
+      ['FFT','https://guidedudirigeant.fft.fr/wp-content/uploads/2026/05/Statistiques-a-lissue-de-lannee-sportive_2025.pdf']
     ],
     contact_eyebrow:'Let\'s talk',
     contact_title:'Capitalise on padel <em>and the Mediterranean</em>',
-    contact_lead:'Receive the full deck (business plan, land plans, articles of association) and let\'s arrange a site visit in Corfu.',
+    contact_lead:'Receive the full deck (business plan, articles of association) and come and meet us in Corfu.',
     mail_subject:"Invest in Corfu's first padel club – investor deck request",
     footer_legal:'© 2026 Padel Academy Corfu · Kerkyra Work &amp; Play IKE · Non-contractual document. Stated returns are targets, not guarantees.',
     footer_back:'← Back to the website'
@@ -1410,15 +1367,11 @@ function renderMarket() {
 
 function renderLand() {
   const l = CONFIG.land;
-  const vals = { area: l.area, budget: fmtEurCompact(l.budget), toCenter: l.toCenter, toAirport: l.toAirport };
+  const vals = { area: l.area, budget: fmtEurCompact(l.budget), toCenter: l.toCenter, selection: String(l.selectionYear) };
   document.getElementById('landSpecs').innerHTML = t('land_specs').map(([k, label]) =>
     `<div class="land__spec"><b>${vals[k]}</b><span>${label}</span></div>`).join('');
   document.getElementById('landAdvantages').innerHTML = t('land_adv').map(([icon, title, text]) =>
     `<div class="card"><div class="icon-chip">${svgIcon(icon)}</div><h3 class="h-card" style="font-size:18px">${title}</h3><p>${text}</p></div>`).join('');
-  const m = t('map');
-  ['club', 'town', 'marina', 'sport', 'river', 'sea'].forEach(k => {
-    document.getElementById('map' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = m[k];
-  });
 }
 
 function renderModel() {
@@ -1472,6 +1425,9 @@ function renderInvest() {
       <div class="pack__rate">${fill(t('pack_rate'), { rate: p.rate })}</div>
       <ul>${perks[p.key].map(x => `<li>${svgIcon('check', 2.5)}<span>${x}</span></li>`).join('')}</ul>
     </div>`).join('');
+  const cm = CONFIG.community, cmEl = document.getElementById('community');
+  cmEl.href = cm.url;
+  cmEl.innerHTML = `<b>${cm.members}+</b><span>${fill(t('community_text'), { n: cm.members })}</span><em>${t('community_cta')}</em>`;
   const gIcons = ['doc', 'home', 'chart', 'star'];
   document.getElementById('guarantees').innerHTML = t('guarantees').map((g, i) => `<div class="guarantee">${svgIcon(gIcons[i])}<span>${g}</span></div>`).join('');
 }
@@ -1494,10 +1450,10 @@ function renderTeam() {
 }
 
 function renderSources() {
-  document.getElementById('updatedAt').innerHTML = `${svgIcon('clock')} ${fill(t('updated'), { date: new Date(CONFIG.updatedAt).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }) })}`;
-  document.querySelector('#updatedAt svg').style.cssText = 'width:16px;height:16px';
-  document.getElementById('sourcesList').innerHTML = t('sources').map(([icon, title, text, url]) =>
-    `<a class="source" href="${url}" target="_blank" rel="noopener"><span class="source__kind">${svgIcon(icon)}</span><span><b>${title}</b><span>${text}</span></span></a>`).join('');
+  const date = new Date(CONFIG.updatedAt).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('footerSources').innerHTML = `${t('sources_label')} ` +
+    t('sources').map(([title, url]) => `<a href="${url}" target="_blank" rel="noopener">${title}</a>`).join(' · ') +
+    ` · ${fill(t('updated'), { date })}`;
 }
 
 function renderContact() {

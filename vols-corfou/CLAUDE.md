@@ -60,3 +60,11 @@ Direct, créatif, efficace. Aller droit au but, proposer des options concrètes.
 ## Page « Destination Corfou 2027 » : transférée le 13/11/2026
 - Créée ici le 12/11/2026 (`pro.html`, ressources dans `destination/`), la page vit désormais dans le dépôt `studiobudo/kerkyra-pro`, où elle est l'accueil de **pro.kerkyra.fr**. Ses fichiers ont été supprimés de ce dépôt.
 - La redirection de `vols.kerkyra.fr/pro` vers pro.kerkyra.fr a été retirée le 13/11/2026 à la demande de Micha : l'adresse `/pro` n'existe plus sur ce site.
+
+## Relevé du 31/12/2026 (remplace celui du 12/11/2026)
+- **Source** : SlickTrip (connecteur de vols en direct), jour par jour, vols sans escale. Aucun site de compagnie n'a été lu. Les 15 aéroports ont un programme 2027 complet : `st:"ok"` partout, et la légende des statuts se masque toute seule.
+- **Format de `FLIGHTS`** : `per` = périodes `[jour,mois,jour,mois,[jours, 0 = lundi]]` ; `vols` = horaires de départ par compagnie (`a` aller, `r` retour) ; `prix` = aller simple le moins cher vu, en euros. Les anciens champs `days`, `deb`, `fin`, `ref26`, `out`, `ret` n'existent plus.
+- **Date du relevé** : une seule constante, `RELEVE` (3 langues). `{d}` la reprend dans les textes. Mettre aussi à jour `lastmod` dans `sitemap.xml`.
+- **Après toute modification de `FLIGHTS` ou `T`** : lancer `node vols-corfou/outils/prerendu.js`. Il écrit dans le HTML les textes français, le tableau et la FAQ, régénère les données structurées et `llms.txt`.
+- **À surveiller** : jours exacts de TUI fly à Bruxelles (irréguliers), jours de Condor à Zurich (la presse annonçait mercredi/vendredi dès le 2 juillet, le comparateur montre mardi/jeudi dès le 18 mai), 13 jours sans vol à Orly entre le 20 avril et le 15 juillet.
+- **Pièges du calendrier SlickTrip** : une période sans aucun direct renvoie tous les jours (vols avec escale) ; des vols TUI fly et Condor y manquent, les chercher par date ; Aegean A3621 Bruxelles est un faux direct.

@@ -68,3 +68,7 @@ Direct, créatif, efficace. Aller droit au but, proposer des options concrètes.
 - **Après toute modification de `FLIGHTS` ou `T`** : lancer `node vols-corfou/outils/prerendu.js`. Il écrit dans le HTML les textes français, le tableau et la FAQ, régénère les données structurées et `llms.txt`.
 - **À surveiller** : jours exacts de TUI fly à Bruxelles (irréguliers), jours de Condor à Zurich (la presse annonçait mercredi/vendredi dès le 2 juillet, le comparateur montre mardi/jeudi dès le 18 mai), 13 jours sans vol à Orly entre le 20 avril et le 15 juillet.
 - **Pièges du calendrier SlickTrip** : une période sans aucun direct renvoie tous les jours (vols avec escale) ; des vols TUI fly et Condor y manquent, les chercher par date ; Aegean A3621 Bruxelles est un faux direct.
+
+## Demandes de devis : pro.kerkyra.fr/booking (31/12/2026)
+- Tally n'est plus utilisé, et l'ancien formulaire par e-mail a été retiré. Les deux boutons devis ouvrent `pro.kerkyra.fr/booking#reserver` (fonction `bookingUrl`), avec `tag=vols.kerkyra.fr`, la langue et le suivi UTM. Le grec ouvre la version anglaise, la page booking n'ayant pas de grec.
+- Avant de proposer un outil ou de modifier un site Kerkyra, consulter la documentation interne de l'équipe (Notion, connecteur du compte). Ce dépôt est public : n'y noter aucun chemin ni détail interne.

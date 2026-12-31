@@ -23,9 +23,9 @@ Projet Vercel **distinct** de celui du site Padel Academy (même dépôt GitHub)
   en ligne).
 
 ## Données
-Compagnies, fréquences et fins de saison : fiables. Jours, horaires et prix :
-**indicatifs** (saison 2026), à confirmer sur les moteurs des compagnies.
-Données modifiables dans les tableaux JS `FLIGHTS` / `MAP` et le dictionnaire `T`.
+Saison 2027, relevé du 31/12/2026 sur un comparateur de vols : **indicatif**, à
+confirmer sur les moteurs des compagnies. Données modifiables dans les tableaux JS
+`FLIGHTS` / `MAP` et le dictionnaire `T`, puis `node vols-corfou/outils/prerendu.js`.
 
 ## Page « Destination Corfou 2027 »
 Transférée le 13/11/2026 dans le dépôt `studiobudo/kerkyra-pro` (accueil de

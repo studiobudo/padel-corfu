@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vols directs vers Corfou 2027 — Kerkyra Work & Play</title>
+<title>Vols directs Corfou 2027 : villes, jours, horaires | Kerkyra</title>
 <!-- SEO -->
-<meta name="description" content="Vols directs vers Corfou 2027 au départ de France, Belgique, Luxembourg et Suisse : recherche par ville et par jour, avec carte interactive, aéroport CFU.">
+<meta name="description" content="Tous les vols directs vers Corfou en 2027 depuis la France, la Belgique, le Luxembourg et la Suisse : compagnies, jours de vol, horaires et dates de saison.">
 <meta name="keywords" content="vols directs Corfou, vol Corfou 2027, flights to Corfu 2027, aéroport CFU, vol direct Corfou France, vol Corfou Belgique, vol Corfou Luxembourg, vol Corfou Suisse, Kerkyra Work & Play, aéroport Ioannis Kapodistrias, réserver vol Corfou">
 <meta name="author" content="Kerkyra Work & Play">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kerkyra Work & Play">
 <meta property="og:title" content="Vols directs vers Corfou 2027 — Kerkyra Work & Play">
-<meta property="og:description" content="Vols directs vers Corfou 2027 au départ de France, Belgique, Luxembourg et Suisse : recherche par ville et par jour, avec carte interactive, aéroport CFU.">
+<meta property="og:description" content="Tous les vols directs vers Corfou en 2027 depuis la France, la Belgique, le Luxembourg et la Suisse : compagnies, jours de vol, horaires et dates de saison.">
 <meta property="og:url" content="https://vols.kerkyra.fr/">
 <meta property="og:image" content="https://vols.kerkyra.fr/img/hero.jpg">
 <meta property="og:image:alt" content="Vols directs vers Corfou 2027 — Kerkyra Work & Play">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vols directs vers Corfou 2027 — Kerkyra Work & Play">
-<meta name="twitter:description" content="Vols directs vers Corfou 2027 au départ de France, Belgique, Luxembourg et Suisse : recherche par ville et par jour, avec carte interactive, aéroport CFU.">
+<meta name="twitter:description" content="Tous les vols directs vers Corfou en 2027 depuis la France, la Belgique, le Luxembourg et la Suisse : compagnies, jours de vol, horaires et dates de saison.">
 <meta name="twitter:image" content="https://vols.kerkyra.fr/img/hero.jpg">
 <!-- Données structurées JSON-LD -->
 <script type="application/ld+json">
@@ -49,6 +49,52 @@
         "@type": "Organization",
         "name": "Kerkyra Work & Play"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelles villes ont un vol direct pour Corfou en 2027 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "France : Paris-Orly, Paris-CDG, Marseille, Lyon, Nantes, Bordeaux, Toulouse, Bâle-Mulhouse, Strasbourg, Lille. Belgique : Bruxelles-Charleroi, Bruxelles-Zaventem. Luxembourg : Luxembourg. Suisse : Genève, Zurich. Relevé du 31 décembre 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de temps dure le vol pour Corfou ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre 2 h et 3 h environ en vol direct, selon la ville de départ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est l'aéroport de Corfou ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'aéroport Ioannis Kapodistrias (code CFU), situé tout près de la ville de Corfou."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand peut-on partir en vol direct ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les vols directs sont saisonniers : les premiers reprennent fin mars et les derniers s'arrêtent fin octobre. L'offre est la plus large en juillet et août."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qui organise le séjour sur place ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kerkyra Work & Play, agence réceptive basée à Corfou : hébergement, activités, séminaires et séjours de groupe. Contact : hello@kerkyra.fr."
+          }
+        }
+      ]
     }
   ]
 }
@@ -130,10 +176,11 @@
   .mapcard{padding:0}
   .mapcard svg{width:100%;height:auto;display:block}
   .mk{cursor:pointer}
-  .mk circle{transition:.15s}
-  .mk:hover circle{r:8.5}
+  .mk .dot{transition:.15s}
+  .mk:hover .dot{r:8.5}
   .mk text{font-size:12px;fill:#274449;font-weight:600;pointer-events:none}
-  .mk.active circle{fill:var(--gold);stroke:#fff;stroke-width:2.5}
+  .mk.active .dot{fill:var(--gold);stroke:#fff;stroke-width:2.5}
+  @media(max-width:720px){.mk .dot{r:8.5}.mk:hover .dot,.mk.active .dot{r:10.5}.mk text{font-size:18px}}
   .maphint{color:var(--muted);font-size:13px;padding:4px 6px 10px}
 
   .filters{padding:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
@@ -163,15 +210,30 @@
   .price .amt{color:var(--gold-d);font-weight:800}
   .empty{padding:40px 22px;text-align:center;color:var(--muted)}
   .foot-note{color:var(--muted);font-size:12.5px;padding:0 22px 22px}
+  .per{margin:0 0 10px}
+  .pert{font-size:12px;font-weight:700;color:var(--teal-d)}
+  .perh{font-size:12.5px;color:#3a4a4d;margin-top:5px}
   .st{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin:0 0 10px 4px}
   .st-ok{background:var(--teal);color:#fff}
   .st-part{background:#fbeec4;color:#6b5206;border:1px solid #ecd58a}
   .st-np{background:#fff;color:var(--muted);border:1px dashed #b9c8cb}
-  .legend{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 12px}
+  .legend:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 12px}
   .legend .st{margin:0}
   .ref26{font-size:11.5px;color:var(--gold-d);font-weight:700;margin:-2px 0 8px}
   .fnote{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.5}
 
+  .fold{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 12px;padding:0 18px}
+  .fold summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:16px;color:var(--teal-d)}
+  .tblwrap{overflow-x:auto;padding-bottom:14px}
+  .tblwrap table{border-collapse:collapse;width:100%;font-size:13.5px}
+  .tblwrap th,.tblwrap td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+  .tblwrap th{color:var(--teal-d);white-space:nowrap}
+  @media(max-width:720px){.tblwrap thead{display:none}.tblwrap tr{display:block;border-top:1px solid var(--line);padding:10px 0}.tblwrap tr>*{display:block;border:0;padding:1px 0;white-space:normal}.tblwrap tbody th{font-size:15px}.tblwrap td:nth-child(3){font-weight:700}}
+  #faq h3{margin:4px 0;font-size:15.5px;color:var(--teal-d)}
+  #faq p{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:#3a4a4d}
+  .sent{margin-top:12px;padding:11px 13px;background:#fbeec4;border:1px solid #ecd58a;border-radius:10px;font-size:13.5px;line-height:1.5;color:#5a4505}
+  .sent.hidden{display:none}
+  .sent button{margin-top:8px;border:none;border-radius:8px;padding:9px 14px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
   .cta{margin:34px 0 40px;border-radius:20px;background:linear-gradient(135deg,var(--teal-d),var(--sea));color:#fff;padding:38px 34px;text-align:center;position:relative;overflow:hidden}
   .cta:after{content:"";position:absolute;right:-75px;top:-75px;width:240px;height:240px;border-radius:50%;background:rgba(224,177,40,.14);pointer-events:none;z-index:0}
   .cta h2,.cta p,.cta button{position:relative;z-index:1}
@@ -247,9 +309,9 @@
   <div class="modal center">
     <button class="gate-skip" id="gateSkip" aria-label="close">&times;</button>
     <div class="modallogo"><img src="img/logo.png" alt="Kerkyra Work & Play — vols directs vers Corfou"></div>
-    <h2 data-i18n="gateTitle"></h2>
-    <button class="btn btn-sand" id="gateContinue" data-i18n="gateContinue"></button>
-    <a class="gate-ig" id="gateIg" href="https://www.instagram.com/kerkyra_workplay/" target="_blank" rel="noopener"><svg class="ig-ico" aria-hidden="true"><use href="#ig-glyph"/></svg><span data-i18n="gateIg"></span></a>
+    <h2 data-i18n="gateTitle">Votre guide des vols 2027</h2>
+    <button class="btn btn-sand" id="gateContinue" data-i18n="gateContinue">Continuer vers le guide →</button>
+    <a class="gate-ig" id="gateIg" href="https://www.instagram.com/kerkyra_workplay/" target="_blank" rel="noopener"><svg class="ig-ico" aria-hidden="true"><use href="#ig-glyph"/></svg><span data-i18n="gateIg">Suivez nos aventures sur Instagram</span></a>
   </div>
 </div>
 
@@ -257,17 +319,18 @@
 <div class="modalbg hidden" id="devis">
   <div class="modal">
     <button class="close" id="devisClose">&times;</button>
-    <div style="color:var(--gold-d);font-size:12px;letter-spacing:.2em;font-weight:700" data-i18n="devisKicker"></div>
-    <h2 data-i18n="devisTitle"></h2>
-    <p data-i18n="devisText"></p>
+    <div style="color:var(--gold-d);font-size:12px;letter-spacing:.2em;font-weight:700" data-i18n="devisKicker">DEVIS SUR-MESURE</div>
+    <h2 data-i18n="devisTitle">Composons votre séjour à Corfou</h2>
+    <p data-i18n="devisText">Hébergement, activités, séminaires ou séjours de groupe : dites-nous votre projet, on vous répond avec une proposition personnalisée.</p>
     <input type="text" id="dNom" data-i18n-ph="dNom">
     <input type="email" id="dMail" data-i18n-ph="dMail">
     <input type="text" id="dDates" data-i18n-ph="dDates">
     <input type="text" id="dPax" data-i18n-ph="dPax">
     <textarea id="dMsg" data-i18n-ph="dMsg"></textarea>
     <div class="err" id="derr"></div>
-    <button class="btn" id="dSend" data-i18n="dSend"></button>
-    <div class="fineprint" data-i18n="dFine"></div>
+    <button class="btn" id="dSend" data-i18n="dSend">Envoyer ma demande de devis ✦</button>
+    <div class="sent hidden" id="dSent" role="status"><span data-i18n="sentMsg">Votre messagerie doit s'ouvrir avec la demande prête à envoyer. Rien ne s'ouvre ? Copiez votre demande et envoyez-la à hello@kerkyra.fr.</span><br><button type="button" id="dCopy" data-i18n="copyBtn">Copier ma demande</button></div>
+    <div class="fineprint" data-i18n="dFine">Votre message s'ouvrira dans votre messagerie, à destination de hello@kerkyra.fr.</div>
   </div>
 </div>
 
@@ -279,7 +342,7 @@
         <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button><button data-lang="el">ΕΛ</button>
       </div>
       <a class="topig" href="https://www.instagram.com/kerkyra_workplay/" target="_blank" rel="noopener" aria-label="Instagram @kerkyra_workplay"><svg class="ig-ico" aria-hidden="true"><use href="#ig-glyph"/></svg></a>
-      <a class="topcta" id="topDevis" href="#devis-cta" data-i18n="topCta"></a>
+      <a class="topcta" id="topDevis" href="#devis-cta" data-i18n="topCta">Demander un devis ✦</a>
     </div>
   </div>
 </div>
@@ -377,17 +440,17 @@
     </g>
   </svg>
   <div class="overlay">
-    <h1 data-i18n="title"></h1>
-    <p data-i18n="heroSub"></p>
-    <span class="kicker" data-i18n="heroKicker"></span>
+    <h1 data-i18n="title">Vols directs vers Corfou — Saison 2027</h1>
+    <p data-i18n="heroSub">Trouvez la meilleure liaison directe vers l'île, depuis la France, la Belgique, le Luxembourg et la Suisse.</p>
+    <span class="kicker" data-i18n="heroKicker">13 villes de départ · direct · fin mars → fin octobre</span>
   </div>
 </section>
 
 <main>
   <div class="wrap">
-    <h2 class="sec" data-i18n="sectionTitle"></h2>
-    <p class="sub" data-i18n="sectionSub"></p>
-    <p class="notice" data-i18n="updateNote"></p>
+    <h2 class="sec" data-i18n="sectionTitle">Choisissez votre ville de départ</h2>
+    <p class="sub" data-i18n="sectionSub">Cliquez une ville sur la carte, ou utilisez les filtres ci-dessous.</p>
+    <p class="notice" data-i18n="updateNote">🔄 Vols mis à jour le 31 décembre 2026. Les compagnies ajustent encore leur programme 2027 : ce guide est actualisé régulièrement.</p>
 
     <div class="maprow">
       <div class="mapcard">
@@ -397,52 +460,58 @@
           <path d="M606.8,223.5 L608.2,232.6 L602.7,245.2 L618.8,254.6 L636.9,256.0 L634.1,277.1 L618.5,285.8 L592.2,279.3 L584.5,300.1 L567.6,301.8 L561.4,293.6 L541.5,311.1 L524.4,313.5 L509.1,302.5 L496.9,279.9 L480.0,288.0 L480.5,264.6 L506.5,235.7 L505.3,222.6 L521.5,227.3 L531.2,218.5 L561.4,218.9 L568.7,207.7 L606.8,223.5 Z" fill="#e3eff1" stroke="#a9cad0" stroke-width="1.4" filter="url(#soft)" />
           <path d="M383.8,26.7 L409.8,30.7 L442.7,20.0 L465.2,42.5 L484.7,54.6 L480.7,89.4 L471.4,91.3 L467.6,120.2 L436.5,96.7 L418.3,100.7 L393.5,76.5 L377.0,55.8 L360.5,54.9 L355.4,36.8 L383.8,26.7 Z" fill="#e7f1ea" stroke="#bcd6c2" stroke-width="1.4" filter="url(#soft)" />
           <path d="M480.7,89.4 L487.8,101.0 L485.8,123.6 L475.5,124.7 L467.6,120.2 L471.4,91.3 L480.7,89.4 Z" fill="#f4eeda" stroke="#e0d3b3" stroke-width="1.4" filter="url(#soft)" />
-          <text x="347.8" y="266.0" font-size="15" font-weight="700" fill="#8fabb0" letter-spacing="2" text-anchor="middle" data-i18n="cFrance"></text>
-          <text x="418.8" y="26.4" font-size="12" font-weight="700" fill="#9fb8a6" letter-spacing="1" text-anchor="middle" data-i18n="cBelgique"></text>
-          <text x="567.9" y="273.7" font-size="12" font-weight="700" fill="#a3bcc2" letter-spacing="1" text-anchor="middle" data-i18n="cSuisse"></text>
-          <text x="563" y="503" font-size="10.5" font-weight="700" fill="#8fabb0" letter-spacing="1" text-anchor="end" data-i18n="cCorse"></text>
+          <text x="347.8" y="266.0" font-size="15" font-weight="700" fill="#8fabb0" letter-spacing="2" text-anchor="middle" data-i18n="cFrance">FRANCE</text>
+          <text x="418.8" y="26.4" font-size="12" font-weight="700" fill="#9fb8a6" letter-spacing="1" text-anchor="middle" data-i18n="cBelgique">BELGIQUE</text>
+          <text x="567.9" y="273.7" font-size="12" font-weight="700" fill="#a3bcc2" letter-spacing="1" text-anchor="middle" data-i18n="cSuisse">SUISSE</text>
+          <text x="563" y="503" font-size="10.5" font-weight="700" fill="#8fabb0" letter-spacing="1" text-anchor="end" data-i18n="cCorse">CORSE</text>
           <!-- liaison vers l'encart Corfou -->
           <path d="M478,438 Q556,392 632,404" fill="none" stroke="#e0b128" stroke-width="1.8" stroke-dasharray="3 6" opacity=".8"/>
           <!-- ENCART CORFOU (Grèce) : contour réel de l'île, hors échelle par rapport à la France -->
           <rect x="634" y="316" width="154" height="218" rx="14" fill="#e3f1f3" stroke="#a9cdd3" stroke-width="1.4"/>
-          <text x="711" y="339" font-size="15" font-weight="800" fill="#045a63" letter-spacing="1.5" text-anchor="middle" data-i18n="corfouPin"></text>
-          <text x="711" y="353" font-size="10" font-weight="600" fill="#5f8187" text-anchor="middle" data-i18n="corfouSub"></text>
+          <text x="711" y="339" font-size="15" font-weight="800" fill="#045a63" letter-spacing="1.5" text-anchor="middle" data-i18n="corfouPin">CORFOU</text>
+          <text x="711" y="353" font-size="10" font-weight="600" fill="#5f8187" text-anchor="middle" data-i18n="corfouSub">Grèce · mer Ionienne</text>
           <path d="M766.8,491.4 L767.7,495.2 L769.5,505.2 L773.1,509.6 L773.1,511.8 L769.5,514.0 L767.7,512.3 L761.3,510.1 L755.9,505.7 L751.4,504.1 L746.8,503.0 L743.2,502.4 L740.5,501.3 L734.2,495.8 L731.4,494.1 L727.8,493.6 L724.2,493.6 L720.6,492.5 L719.7,490.8 L721.5,491.4 L723.3,490.3 L725.1,487.0 L716.0,484.2 L713.3,482.6 L712.4,483.7 L712.4,484.8 L712.4,485.3 L709.7,479.8 L707.0,473.2 L705.2,466.6 L703.4,452.8 L699.7,446.2 L695.2,440.7 L688.9,435.7 L683.4,432.9 L679.8,430.7 L673.5,415.3 L672.6,413.1 L668.0,413.1 L665.3,413.1 L662.6,410.9 L661.7,406.5 L661.7,399.3 L660.8,396.5 L656.2,399.8 L656.2,394.3 L655.3,391.0 L652.6,388.8 L649.0,388.8 L651.7,386.1 L658.1,376.7 L659.9,373.9 L661.7,373.4 L685.2,372.3 L692.5,371.2 L698.8,367.9 L706.1,364.0 L709.7,365.1 L711.5,366.8 L713.3,369.0 L716.0,370.6 L722.4,372.8 L725.1,374.5 L726.9,377.2 L728.7,377.2 L728.7,375.0 L730.5,375.0 L729.6,385.0 L726.9,391.0 L721.5,394.3 L706.1,400.9 L703.4,403.2 L701.5,407.0 L702.4,410.9 L705.2,414.2 L707.9,415.3 L707.9,418.0 L704.3,418.0 L704.3,419.7 L718.8,427.4 L725.1,429.1 L724.2,436.2 L722.4,437.3 L717.8,435.7 L721.5,442.3 L726.0,476.5 L726.9,478.7 L730.5,480.4 L733.3,482.0 L740.5,483.1 L744.1,484.8 L749.6,489.2 L751.4,489.7 L755.9,489.2 L759.5,488.1 L762.2,486.4 L764.1,487.0 L766.8,491.4 Z" fill="#bfe0e2" stroke="#028a95" stroke-width="1.4" stroke-linejoin="round" filter="url(#soft)"/>
           <circle cx="721" cy="436.5" r="4.2" fill="#e0b128" stroke="#fff" stroke-width="1.6"/>
           <text x="729" y="440.5" font-size="10.5" font-weight="800" fill="#045a63">CFU ✈</text>
           <g id="markers"></g>
           </svg>
-        <div class="maphint" data-i18n="mapHint"></div>
+        <div class="maphint" data-i18n="mapHint">🗺️ Chaque point = une ville reliée à Corfou en direct. Cliquez pour filtrer.</div>
       </div>
 
       <div class="card" id="toolCard" style="display:flex;flex-direction:column">
         <div class="filters">
-          <div class="field"><label for="fVille" data-i18n="filterVille"></label><select id="fVille"></select></div>
-          <div class="field"><label for="fJour" data-i18n="filterJour"></label><select id="fJour"></select></div>
-          <button class="reset" id="reset" data-i18n="reset"></button>
+          <div class="field"><label for="fVille" data-i18n="filterVille">Par ville de départ</label><select id="fVille"></select></div>
+          <div class="field"><label for="fJour" data-i18n="filterJour">Par jour de voyage</label><select id="fJour"></select></div>
+          <button class="reset" id="reset" data-i18n="reset">Réinitialiser</button>
         </div>
-        <div class="legend"><span class="st st-ok" data-i18n="stOk"></span><span class="st st-part" data-i18n="stPart"></span><span class="st st-np" data-i18n="stNp"></span></div>
+        <div class="legend" id="legend" hidden><span class="st st-ok" data-i18n="stOk">✓ Programme 2027 publié</span><span class="st st-part" data-i18n="stPart">◐ 2027 partiel — à confirmer</span><span class="st st-np" data-i18n="stNp">○ 2027 pas encore publié</span></div>
         <div class="count" id="count"></div>
         <div class="grid" id="grid"></div>
-        <div class="foot-note" data-i18n="footnote"></div>
+        <div class="foot-note" data-i18n="footnote">Programme été 2027 relevé le 31 décembre 2026 sur un comparateur de vols, pas sur les sites des compagnies : à confirmer avant de réserver. Prix « dès » par personne, aller simple, hors bagage soute.</div>
       </div>
     </div>
 
+    <!-- LISTE COMPLÈTE + FAQ : contenu écrit dans le HTML par outils/prerendu.js, traduit au changement de langue -->
+    <section class="more">
+      <details class="fold"><summary data-i18n="tblTitle">Tous les vols directs vers Corfou en 2027 (tableau)</summary><div class="tblwrap" id="allFlights"><table><thead><tr><th>Départ</th><th>Compagnie(s)</th><th>Saison 2027</th><th>Jours</th><th>Départ vers Corfou</th></tr></thead><tbody><tr><th>Paris-Orly (ORY)</th><td>Transavia</td><td>2 avr. → 30 oct. 2027</td><td>tous les jours</td><td>07h40 – 16h25</td></tr><tr><th>Paris-CDG (CDG)</th><td>easyJet</td><td>28 juin → 5 sept. 2027</td><td>tous les jours</td><td>Lun, Mar, Mer, Jeu, Ven 06h00 – 06h25 · Sam 16h30 · Dim 11h55</td></tr><tr><th>Marseille (MRS)</th><td>Ryanair</td><td>2 juin → 29 oct. 2027</td><td>Lun, Mer, Ven</td><td>Lun 08h55 · Mer 11h20 · Ven 16h35</td></tr><tr><th>Lyon (LYS)</th><td>easyJet + Volotea</td><td>10 avr. → 27 oct. 2027</td><td>Mer, Sam, Dim</td><td>easyJet : Mer 07h00 · Sam 14h55 / 18h55<br>Volotea : Dim 17h15 / 20h10</td></tr><tr><th>Nantes (NTE)</th><td>easyJet + Volotea</td><td>15 avr. → 28 oct. 2027</td><td>Jeu, Dim</td><td>Volotea : Jeu 06h00<br>easyJet : Jeu 06h30 / 16h00 · Dim 06h20</td></tr><tr><th>Bordeaux (BOD)</th><td>Volotea + easyJet</td><td>11 avr. → 24 oct. 2027</td><td>11 avr. → 27 juin : Dim<br>28 juin → 5 sept. : Lun, Jeu, Dim<br>6 sept. → 24 oct. : Dim</td><td>Volotea : Dim 06h00<br>easyJet : Lun 13h15 · Jeu 13h20</td></tr><tr><th>Toulouse (TLS)</th><td>Ryanair</td><td>1er mai → 28 sept. 2027</td><td>Mar, Sam</td><td>Mar 15h30 · Sam 10h30 / 12h55</td></tr><tr><th>Bâle-Mulhouse (BSL)</th><td>easyJet</td><td>30 mars → 30 oct. 2027</td><td>30 mars → 29 juin : Mar, Sam<br>2 juil. → 3 sept. : Mar, Ven<br>7 sept. → 30 oct. : Mar, Sam</td><td>Mar, Ven 13h10 · Sam 11h20</td></tr><tr><th>Strasbourg (SXB)</th><td>Volotea</td><td>21 avr. → 27 oct. 2027</td><td>Mer</td><td>Mer 10h20</td></tr><tr><th>Lille (LIL)</th><td>Volotea</td><td>18 avr. → 24 oct. 2027</td><td>Dim</td><td>Dim 19h40</td></tr><tr><th>Bruxelles-Charleroi (CRL)</th><td>Ryanair</td><td>29 mars → 30 oct. 2027</td><td>Lun, Mar, Jeu, Sam</td><td>Lun 12h50 · Mar 11h30 · Jeu 14h45 · Sam 13h25</td></tr><tr><th>Bruxelles-Zaventem (BRU)</th><td>Brussels Airlines + TUI fly</td><td>23 avr. → 17 oct. 2027</td><td>23 avr. → 3 mai : Jeu, Ven, Dim<br>4 mai → 28 sept. : Mar, Jeu, Ven, Dim<br>30 sept. → 3 oct. : Jeu, Ven, Dim<br>8 oct. → 17 oct. : Ven, Dim</td><td>Brussels Airlines : Jeu 12h00 · Dim 07h00<br>TUI fly : Mar 06h10 · Ven 12h45 · Dim 06h15</td></tr><tr><th>Luxembourg (LUX)</th><td>Luxair</td><td>8 mai → 16 oct. 2027</td><td>Sam</td><td>Sam 17h00</td></tr><tr><th>Genève (GVA)</th><td>easyJet + SWISS</td><td>24 avr. → 30 oct. 2027</td><td>24 avr. → 29 juin : Mar, Sam<br>1er juil. → 2 sept. : Mar, Jeu, Sam<br>4 sept. → 30 oct. : Mar, Sam</td><td>easyJet : Mar 07h25 · Jeu 12h55 · Sam 17h30<br>SWISS : Sam 18h00</td></tr><tr><th>Zurich (ZRH)</th><td>Edelweiss Air + Condor</td><td>3 avr. → 30 oct. 2027</td><td>3 avr. → 13 avr. : Mar, Sam<br>14 avr. → 5 mai : Mar, Mer, Sam<br>6 mai → 23 mai : Mar, Mer, Jeu, Sam<br>24 mai → 30 oct. : Lun, Mar, Mer, Jeu, Sam</td><td>Edelweiss : Lun 11h35 · Mar 16h05 · Mer, Sam 13h10 · Jeu 11h55<br>Condor : Mar 07h45 · Jeu 15h40</td></tr></tbody></table></div></details>
+      <details class="fold"><summary data-i18n="faqTitle">Questions fréquentes</summary><div id="faq"><h3>Quelles villes ont un vol direct pour Corfou en 2027 ?</h3><p>France : Paris-Orly, Paris-CDG, Marseille, Lyon, Nantes, Bordeaux, Toulouse, Bâle-Mulhouse, Strasbourg, Lille. Belgique : Bruxelles-Charleroi, Bruxelles-Zaventem. Luxembourg : Luxembourg. Suisse : Genève, Zurich. Relevé du 31 décembre 2026.</p><h3>Combien de temps dure le vol pour Corfou ?</h3><p>Entre 2 h et 3 h environ en vol direct, selon la ville de départ.</p><h3>Quel est l'aéroport de Corfou ?</h3><p>L'aéroport Ioannis Kapodistrias (code CFU), situé tout près de la ville de Corfou.</p><h3>Quand peut-on partir en vol direct ?</h3><p>Les vols directs sont saisonniers : les premiers reprennent fin mars et les derniers s'arrêtent fin octobre. L'offre est la plus large en juillet et août.</p><h3>Qui organise le séjour sur place ?</h3><p>Kerkyra Work & Play, agence réceptive basée à Corfou : hébergement, activités, séminaires et séjours de groupe. Contact : hello@kerkyra.fr.</p></div></details>
+    </section>
+
     <section class="cta" id="devis-cta">
       <img class="cta-plane" src="img/avion.jpg" alt="Avion en approche vers Corfou" loading="lazy" width="118" height="118">
-      <h2 data-i18n="ctaTitle"></h2>
-      <p data-i18n="ctaText"></p>
+      <h2 data-i18n="ctaTitle">Envie de vivre Corfou autrement ?</h2>
+      <p data-i18n="ctaText">De l'hébergement de caractère aux activités sur-mesure, séminaires et séjours de groupe — dites-nous votre envie, on compose votre séjour et votre devis.</p>
       <!-- CARROUSEL ACTIVITÉS : photos issues du blog kerkyra.fr -->
       <div class="car" id="car">
         <div class="car-view" id="carView">
-          <figure class="car-s"><img src="img/act-quad.jpg" alt="" width="1040" height="650"><figcaption data-i18n="car1"></figcaption></figure>
-          <figure class="car-s"><img src="img/act-catamaran.jpg" alt="" loading="lazy" width="1040" height="650"><figcaption data-i18n="car2"></figcaption></figure>
-          <figure class="car-s"><img src="img/act-vespa.jpg" alt="" loading="lazy" width="800" height="500"><figcaption data-i18n="car3"></figcaption></figure>
-          <figure class="car-s"><img src="img/act-diner.jpg" alt="" loading="lazy" width="600" height="375"><figcaption data-i18n="car4"></figcaption></figure>
+          <figure class="car-s"><img src="img/act-quad.jpg" alt="" width="1040" height="650"><figcaption data-i18n="car1">Team building en quad</figcaption></figure>
+          <figure class="car-s"><img src="img/act-catamaran.jpg" alt="" loading="lazy" width="1040" height="650"><figcaption data-i18n="car2">Sortie en catamaran</figcaption></figure>
+          <figure class="car-s"><img src="img/act-vespa.jpg" alt="" loading="lazy" width="800" height="500"><figcaption data-i18n="car3">Road trip en Vespa</figcaption></figure>
+          <figure class="car-s"><img src="img/act-diner.jpg" alt="" loading="lazy" width="600" height="375"><figcaption data-i18n="car4">Cuisine locale et vins de Corfou</figcaption></figure>
         </div>
         <div class="car-dots" id="carDots"></div>
       </div>
-      <button id="openDevis" data-i18n="ctaBtn"></button>
+      <button id="openDevis" data-i18n="ctaBtn">Recevoir mon devis Corfou ✦</button>
     </section>
   </div>
 </main>
@@ -451,98 +520,110 @@
   <div class="wrap about-in">
     <div class="about-photo"><img src="img/hero.jpg" alt="L'equipe Kerkyra Work & Play a Corfou" loading="lazy"></div>
     <div class="about-txt">
-      <div class="about-kicker" data-i18n="aboutKicker"></div>
-      <h2 data-i18n="aboutTitle"></h2>
-      <p data-i18n="aboutText"></p>
-      <a class="btn-ig about-ig" href="https://www.instagram.com/kerkyra_workplay/" target="_blank" rel="noopener"><svg class="ig-ico" aria-hidden="true"><use href="#ig-glyph"/></svg> <span data-i18n="aboutFollow"></span> <span class="ig-handle">@kerkyra_workplay</span></a>
+      <div class="about-kicker" data-i18n="aboutKicker">AGENCE RÉCEPTIVE À CORFOU</div>
+      <h2 data-i18n="aboutTitle">Kerkyra Work &amp; Play, c'est nous</h2>
+      <p data-i18n="aboutText">Agence réceptive (DMC) basée à Corfou, nous composons des séjours sur-mesure : hébergements de caractère, activités, séminaires et voyages de groupe. On connaît l'île par cœur — et on la partage avec passion.</p>
+      <a class="btn-ig about-ig" href="https://www.instagram.com/kerkyra_workplay/" target="_blank" rel="noopener"><svg class="ig-ico" aria-hidden="true"><use href="#ig-glyph"/></svg> <span data-i18n="aboutFollow">Suivez-nous</span> <span class="ig-handle">@kerkyra_workplay</span></a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="fbrand"><a href="https://kerkyra.fr" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>KERKYRA</b><span>WORK &amp; PLAY</span></a></div>
-  <a href="https://kerkyra.fr" target="_blank" rel="noopener" style="font-weight:700" data-i18n="footer1"></a> · <a href="mailto:hello@kerkyra.fr">hello@kerkyra.fr</a><br>
-  <span data-i18n="footer2"></span>
+  <a href="https://kerkyra.fr" target="_blank" rel="noopener" style="font-weight:700" data-i18n="footer1">Kerkyra Work &amp; Play — agence réceptive à Corfou</a> · <a href="mailto:hello@kerkyra.fr">hello@kerkyra.fr</a><br>
+  <span data-i18n="footer2">Document privé — Ne pas reproduire à des fins commerciales.</span>
 </footer>
 
 <script>
-const SLOT={morning:{fr:"Matin",en:"Morning",el:"Πρωί"},midday:{fr:"Midi",en:"Midday",el:"Μεσημέρι"},afternoon:{fr:"Après-midi",en:"Afternoon",el:"Απόγευμα"},evening:{fr:"Soirée",en:"Evening",el:"Βράδυ"},night:{fr:"Nuit",en:"Night",el:"Νύχτα"},variable:{fr:"Variable",en:"Variable",el:"Μεταβλητό"}};
 const MON={fr:["","janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],en:["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],el:["","Ιαν.","Φεβ.","Μαρ.","Απρ.","Μάι.","Ιουν.","Ιουλ.","Αυγ.","Σεπ.","Οκτ.","Νοε.","Δεκ."]};
 const DOW={fr:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],el:["Δευ","Τρι","Τετ","Πεμ","Παρ","Σαβ","Κυρ"]};
 const CORFOU={fr:"Corfou",en:"Corfu",el:"Κέρκυρα"};
-const FROMW={fr:"dès",en:"from",el:"από"};
-const UNTIL={fr:"jusqu'au",en:"until",el:"έως"},UNTILM={fr:"jusqu'en",en:"until",el:"έως"},LATE={fr:"fin",en:"late",el:"τέλη"};
 
 const FLIGHTS=[
- // Programme été 2027, relevé le 12/11/2026 sur agrégateurs d'horaires (flightconnections, partir.com, aeroroutes).
- // st : ok = programme 2027 publié · part = partiel / une seule source · np = non publié. ref26 : jours/horaires repris de 2026.
- {pays:"France",v:"Paris-Orly",code:"ORY",group:"Paris",comp:"Transavia",st:"ok",days:[0,1,2,3,4,5,6],out:{slots:['morning','afternoon'],range:'07h40–16h25'},ret:{slots:['midday','evening'],range:'12h10–20h55'},dur:"≈ 2 h 55",deb:{d:29,m:3},fin:{d:30,m:10},prix:"~90 €",note:{fr:"Quotidien à partir du 2 avril.",en:"Daily from 2 April.",el:"Καθημερινά από τις 2 Απριλίου."}},
- {pays:"France",v:"Paris-CDG",code:"CDG",group:"Paris",comp:"easyJet",st:"ok",days:[0,1,2,3,4,5,6],out:{slots:['morning','afternoon'],range:'06h15 / 16h15'},ret:{slots:['morning','evening'],range:'10h45 / 20h55'},dur:"≈ 3 h 00",deb:{d:12,m:6},prix:"~95 €",note:{fr:"Samedi seul les 12, 19 et 26 juin, puis quotidien dès le 28 juin.",en:"Saturdays only on 12, 19 and 26 June, then daily from 28 June.",el:"Μόνο Σάββατο στις 12, 19 και 26 Ιουνίου, έπειτα καθημερινά από τις 28 Ιουνίου."}},
- {pays:"France",v:"Marseille",code:"MRS",comp:"Ryanair",st:"part",days:[0,2,4],out:{slots:['morning','afternoon'],range:'08h55–16h35'},ret:{slots:['morning','afternoon'],range:'06h55–14h50'},dur:"≈ 2 h 20",deb:{d:2,m:6},prix:"~55 €",note:{fr:"Jours relevés pour juin (une seule source) ; pleine saison à confirmer.",en:"Days seen for June (single source); peak season to be confirmed.",el:"Ημέρες για τον Ιούνιο (μία μόνο πηγή)· η υψηλή περίοδος προς επιβεβαίωση."}},
- {pays:"France",v:"Lyon",code:"LYS",comp:"easyJet + Volotea",st:"ok",days:[2,5,6],out:{slots:['morning','evening'],range:'easyJet 06h20 · Volotea 20h10'},ret:{slots:['morning','night'],range:'easyJet 10h30 · Volotea 23h55'},dur:"≈ 2 h 25",deb:{d:11,m:4},prix:"~97 €",note:{fr:"Mercredi et dimanche en avril ; samedi ajouté en cours de saison.",en:"Wednesday and Sunday in April; Saturday added later in the season.",el:"Τετάρτη και Κυριακή τον Απρίλιο· το Σάββατο προστίθεται αργότερα."}},
- {pays:"France",v:"Nantes",code:"NTE",comp:"easyJet + Volotea",st:"ok",days:[3,6],out:{slots:['morning'],range:'06h20'},ret:{slots:['morning'],range:'10h55'},dur:"≈ 3 h 05",deb:{d:28,m:3},fin:{d:28,m:10},prix:"~123 €",note:{fr:"Jeudi et dimanche jusqu'à mi-août, puis jeudi seul. Horaires easyJet ; ceux de Volotea ne sont pas publiés.",en:"Thursday and Sunday until mid-August, then Thursday only. Times are easyJet's; Volotea's are not published.",el:"Πέμπτη και Κυριακή έως τα μέσα Αυγούστου, έπειτα μόνο Πέμπτη. Ώρες easyJet· της Volotea δεν έχουν δημοσιευθεί."}},
- {pays:"France",v:"Bordeaux",code:"BOD",comp:"Volotea + easyJet",st:"ok",days:[0,3,6],out:{slots:['morning'],range:'06h00'},ret:{slots:['morning'],range:'10h10'},dur:"≈ 3 h 00",deb:{d:11,m:4},fin:{d:24,m:10},prix:"~105 €",note:{fr:"Dimanche toute la saison (Volotea, horaires affichés) ; lundi et jeudi en plus du 28 juin à mi-août.",en:"Sunday all season (Volotea, times shown); Monday and Thursday added from 28 June to mid-August.",el:"Κυριακή όλη τη σεζόν (Volotea, ώρες που εμφανίζονται)· Δευτέρα και Πέμπτη επιπλέον από 28 Ιουνίου έως μέσα Αυγούστου."}},
- {pays:"France",v:"Toulouse",code:"TLS",comp:"Ryanair",st:"part",days:[1,5],out:{slots:['morning','afternoon'],range:'10h30 / 15h50'},ret:{slots:['afternoon','evening'],range:'14h25 / 19h45'},dur:"≈ 2 h 45",deb:{d:1,m:5},prix:"~76 €",note:{fr:"Jours relevés pour mai (une seule source) ; pleine saison à confirmer.",en:"Days seen for May (single source); peak season to be confirmed.",el:"Ημέρες για τον Μάιο (μία μόνο πηγή)· η υψηλή περίοδος προς επιβεβαίωση."}},
- {pays:"France",v:"Bâle-Mulhouse",code:"BSL",comp:"easyJet",st:"ok",days:[1,4,5],vn:{en:"Basel-Mulhouse",el:"Βασιλεία-Μιλούζ"},out:{slots:['midday'],range:'11h15–13h05'},ret:{slots:['afternoon'],range:'15h20–17h10'},dur:"≈ 2 h 25",deb:{d:30,m:3},prix:"~75 €",note:{fr:"Mardi et samedi jusqu'à fin juin, puis mardi et vendredi dès le 2 juillet.",en:"Tuesday and Saturday until late June, then Tuesday and Friday from 2 July.",el:"Τρίτη και Σάββατο έως τα τέλη Ιουνίου, έπειτα Τρίτη και Παρασκευή από τις 2 Ιουλίου."}},
- {pays:"France",v:"Strasbourg",code:"SXB",comp:"Volotea",st:"ok",days:[2],vn:{el:"Στρασβούργο"},out:{slots:['morning'],range:'10h20'},ret:{slots:['afternoon'],range:'14h05'},dur:"≈ 2 h 25",deb:{d:21,m:4},fin:{d:27,m:10},prix:"~119 €"},
- {pays:"France",v:"Lille",code:"LIL",comp:"Volotea",st:"ok",days:[6],vn:{el:"Λιλ"},out:{slots:['evening'],range:'19h40'},ret:{slots:['night'],range:'23h55'},dur:"≈ 2 h 50",deb:{d:18,m:4},fin:{d:24,m:10},prix:"~112 €"},
- {pays:"Belgique",v:"Bruxelles-Charleroi",code:"CRL",comp:"Ryanair",st:"part",ref26:true,days:[0,2,3,4,5],vn:{en:"Brussels-Charleroi",el:"Βρυξέλλες-Σαρλερουά"},out:{slots:['midday','afternoon'],range:'12h00–15h35'},ret:{slots:['afternoon','evening']},dur:"≈ 2 h 55",prix:"~110 €",note:{fr:"En vente pour 2027 (tarifs de mars à juillet) ; jours non publiés.",en:"On sale for 2027 (fares from March to July); days not published.",el:"Σε πώληση για το 2027 (ναύλοι Μαρτίου–Ιουλίου)· οι ημέρες δεν έχουν δημοσιευθεί."}},
- {pays:"Belgique",v:"Bruxelles-Zaventem",code:"BRU",comp:"Brussels Airlines + TUI fly",st:"np",ref26:true,days:[1,3,5,6],vn:{en:"Brussels-Zaventem",el:"Βρυξέλλες-Ζάβεντεμ"},out:{slots:['morning','afternoon'],range:'06h10–13h05'},ret:{slots:['afternoon']},dur:"≈ 2 h 50",prix:"~150 €",note:{fr:"Rien d'officiel pour 2027. TUI fly réduit son programme d'été : maintien de Corfou non confirmé.",en:"Nothing official for 2027. TUI fly is cutting its summer programme: Corfu not confirmed.",el:"Τίποτα επίσημο για το 2027. Η TUI fly μειώνει το θερινό της πρόγραμμα: η Κέρκυρα δεν έχει επιβεβαιωθεί."}},
- {pays:"Luxembourg",v:"Luxembourg",code:"LUX",comp:"Luxair",st:"np",ref26:true,days:[2,5],vn:{el:"Λουξεμβούργο"},out:{slots:['afternoon'],range:'16h55'},ret:{slots:['evening']},dur:"≈ 2 h 45",prix:"~310 €",note:{fr:"Aucune annonce Luxair pour 2027 à ce jour.",en:"No Luxair announcement for 2027 so far.",el:"Καμία ανακοίνωση της Luxair για το 2027 έως τώρα."}},
- {pays:"Suisse",v:"Genève",code:"GVA",comp:"easyJet + SWISS",st:"part",ref26:true,days:[1,3,5],vn:{en:"Geneva",el:"Γενεύη"},out:{slots:['morning','afternoon'],range:'06h55–18h00'},ret:{slots:['afternoon']},dur:"≈ 2 h 15",prix:"~150 €",note:{fr:"SWISS : tarifs 2027 affichés, dates non publiées. easyJet : à confirmer au départ de Genève.",en:"SWISS: 2027 fares shown, dates not published. easyJet: to be confirmed from Geneva.",el:"SWISS: ναύλοι 2027 διαθέσιμοι, ημερομηνίες μη δημοσιευμένες. easyJet: προς επιβεβαίωση από τη Γενεύη."}},
- {pays:"Suisse",v:"Zurich",code:"ZRH",comp:"Edelweiss Air + Condor",st:"ok",ref26:true,days:[0,1,2,3,4,5],vn:{el:"Ζυρίχη"},out:{slots:['variable'],range:'11h35–16h05'},ret:{slots:['afternoon']},dur:"≈ 2 h 30",deb:{d:30,m:3},fin:{m:10},prix:"~380 €",note:{fr:"Edelweiss : de 3 vols par semaine en avril à 5-6 en été, jours variables. Nouveau : Condor dès le 2 juillet (mercredi et vendredi).",en:"Edelweiss: from 3 weekly flights in April to 5-6 in summer, days vary. New: Condor from 2 July (Wednesday and Friday).",el:"Edelweiss: από 3 πτήσεις την εβδομάδα τον Απρίλιο έως 5-6 το καλοκαίρι, μεταβλητές ημέρες. Νέο: Condor από τις 2 Ιουλίου (Τετάρτη και Παρασκευή)."}}
+ // Programme été 2027, relevé le 31/12/2026 sur SlickTrip (comparateur de vols). Après modification : node vols-corfou/outils/prerendu.js
+ // per = périodes [jour,mois,jour,mois,[jours de vol, 0 = lundi]] · vols = horaires de départ par compagnie (a = aller, r = retour)
+ // prix = aller simple le moins cher vu, en euros · st : ok = publié, part = à confirmer, np = non publié
+ {pays:"France",v:"Paris-Orly",code:"ORY",group:"Paris",comp:"Transavia",st:"ok",per:[[2,4,30,10,[0,1,2,3,4,5,6]]],vols:[{c:"Transavia",a:[["07h40 – 16h25"]],r:[["12h10 – 20h55"]]}],dur:"2 h 45",prix:47,note:{fr:"L'horaire change selon le jour, avec jusqu'à 2 vols par jour en août. Quelques jours sans vol entre le 20 avril et le 15 juillet.",en:"Times vary by day, with up to 2 flights a day in August. A few days without a flight between 20 April and 15 July.",el:"Οι ώρες αλλάζουν ανά ημέρα, με έως 2 πτήσεις την ημέρα τον Αύγουστο. Μερικές ημέρες χωρίς πτήση μεταξύ 20 Απριλίου και 15 Ιουλίου."}},
+ {pays:"France",v:"Paris-CDG",code:"CDG",group:"Paris",comp:"easyJet",st:"ok",per:[[28,6,5,9,[0,1,2,3,4,5,6]]],vols:[{c:"easyJet",a:[["06h00 – 06h25",[0,1,2,3,4]],["16h30",[5]],["11h55",[6]]],r:[["10h45 – 10h55",[0,2,3]],["21h00",[5]],["16h30",[6]]]}],dur:"2 h 45",prix:55},
+ {pays:"France",v:"Marseille",code:"MRS",comp:"Ryanair",st:"ok",per:[[2,6,29,10,[0,2,4]]],vols:[{c:"Ryanair",a:[["08h55",[0]],["11h20",[2]],["16h35",[4]]],r:[["06h45",[0]],["09h20",[2]],["14h40",[4]]]}],dur:"2 h 05",prix:37},
+ {pays:"France",v:"Lyon",code:"LYS",comp:"easyJet + Volotea",st:"ok",per:[[10,4,27,10,[2,5,6]]],vols:[{c:"easyJet",a:[["07h00",[2]],["14h55 / 18h55",[5]]],r:[["10h55",[2]],["19h05 / 22h55",[5]]]},{c:"Volotea",a:[["17h15 / 20h10",[6]]],r:[["23h55",[6]]]}],dur:"2 h 15",prix:29,note:{fr:"Le samedi et le dimanche, l'horaire change selon la période.",en:"On Saturdays and Sundays, times change during the season.",el:"Σάββατο και Κυριακή οι ώρες αλλάζουν μέσα στη σεζόν."}},
+ {pays:"France",v:"Nantes",code:"NTE",comp:"easyJet + Volotea",st:"ok",per:[[15,4,28,10,[3,6]]],vols:[{c:"Volotea",a:[["06h00",[3]]],r:[["10h20",[3]]]},{c:"easyJet",a:[["06h30 / 16h00",[3]],["06h20",[6]]],r:[["11h10 / 20h40",[3]],["10h55",[6]]]}],dur:"2 h 55",prix:38,note:{fr:"easyJet le jeudi : le matin au printemps et en octobre, l'après-midi en été.",en:"easyJet on Thursdays: morning in spring and October, afternoon in summer.",el:"easyJet την Πέμπτη: πρωί την άνοιξη και τον Οκτώβριο, απόγευμα το καλοκαίρι."}},
+ {pays:"France",v:"Bordeaux",code:"BOD",comp:"Volotea + easyJet",st:"ok",per:[[11,4,27,6,[6]],[28,6,5,9,[0,3,6]],[6,9,24,10,[6]]],vols:[{c:"Volotea",a:[["06h00",[6]]],r:[["10h10",[6]]]},{c:"easyJet",a:[["13h15",[0]],["13h20",[3]]],r:[["17h40",[0]],["17h45",[3]]]}],dur:"2 h 45",prix:29},
+ {pays:"France",v:"Toulouse",code:"TLS",comp:"Ryanair",st:"ok",per:[[1,5,28,9,[1,5]]],vols:[{c:"Ryanair",a:[["15h30",[1]],["10h30 / 12h55",[5]]],r:[["19h25",[1]],["14h25 / 16h50",[5]]]}],dur:"2 h 30",prix:50,note:{fr:"Le samedi, l'horaire change selon la période.",en:"On Saturdays, times change during the season.",el:"Το Σάββατο οι ώρες αλλάζουν μέσα στη σεζόν."}},
+ {pays:"France",v:"Bâle-Mulhouse",code:"BSL",comp:"easyJet",st:"ok",vn:{en:"Basel-Mulhouse",el:"Βασιλεία-Μιλούζ"},per:[[30,3,29,6,[1,5]],[2,7,3,9,[1,4]],[7,9,30,10,[1,5]]],vols:[{c:"easyJet",a:[["13h10",[1,4]],["11h20",[5]]],r:[["17h10",[1]],["17h20",[4]],["15h20",[5]]]}],dur:"2 h 20",prix:26},
+ {pays:"France",v:"Strasbourg",code:"SXB",comp:"Volotea",st:"ok",vn:{el:"Στρασβούργο"},per:[[21,4,27,10,[2]]],vols:[{c:"Volotea",a:[["10h20",[2]]],r:[["14h05",[2]]]}],dur:"2 h 15",prix:36},
+ {pays:"France",v:"Lille",code:"LIL",comp:"Volotea",st:"ok",vn:{el:"Λιλ"},per:[[18,4,24,10,[6]]],vols:[{c:"Volotea",a:[["19h40",[6]]],r:[["23h55",[6]]]}],dur:"2 h 45",prix:62},
+ {pays:"Belgique",v:"Bruxelles-Charleroi",code:"CRL",comp:"Ryanair",st:"ok",vn:{en:"Brussels-Charleroi",el:"Βρυξέλλες-Σαρλερουά"},per:[[29,3,30,10,[0,1,3,5]]],vols:[{c:"Ryanair",a:[["12h50",[0]],["11h30",[1]],["14h45",[3]],["13h25",[5]]],r:[["16h55",[0]],["15h35",[1]],["18h50",[3]],["17h30",[5]]]}],dur:"2 h 40",prix:46},
+ {pays:"Belgique",v:"Bruxelles-Zaventem",code:"BRU",comp:"Brussels Airlines + TUI fly",st:"ok",vn:{en:"Brussels-Zaventem",el:"Βρυξέλλες-Ζάβεντεμ"},per:[[23,4,3,5,[3,4,6]],[4,5,28,9,[1,3,4,6]],[30,9,3,10,[3,4,6]],[8,10,17,10,[4,6]]],vols:[{c:"Brussels Airlines",a:[["12h00",[3]],["07h00",[6]]],r:[["16h35",[3]],["11h40",[6]]]},{c:"TUI fly",a:[["06h10",[1]],["12h45",[4]],["06h15",[6]]],r:[["10h45",[1]],["17h20",[4]],["10h50",[6]]]}],dur:"2 h 40",prix:115,note:{fr:"Brussels Airlines du 25 avril au 3 octobre, TUI fly du 23 avril au 17 octobre. TUI fly ne vole pas chaque semaine : vérifiez la date.",en:"Brussels Airlines from 25 April to 3 October, TUI fly from 23 April to 17 October. TUI fly does not operate every week: check your date.",el:"Brussels Airlines από 25 Απριλίου έως 3 Οκτωβρίου, TUI fly από 23 Απριλίου έως 17 Οκτωβρίου. Η TUI fly δεν πετά κάθε εβδομάδα: ελέγξτε την ημερομηνία."}},
+ {pays:"Luxembourg",v:"Luxembourg",code:"LUX",comp:"Luxair",st:"ok",vn:{el:"Λουξεμβούργο"},per:[[8,5,16,10,[5]]],vols:[{c:"Luxair",a:[["17h00",[5]]],r:[["21h15",[5]]]}],dur:"2 h 25",prix:70,note:{fr:"Le premier vol, le 8 mai, part à 11h00.",en:"The first flight, on 8 May, leaves at 11:00.",el:"Η πρώτη πτήση, στις 8 Μαΐου, αναχωρεί στις 11:00."}},
+ {pays:"Suisse",v:"Genève",code:"GVA",comp:"easyJet + SWISS",st:"ok",vn:{en:"Geneva",el:"Γενεύη"},per:[[24,4,29,6,[1,5]],[1,7,2,9,[1,3,5]],[4,9,30,10,[1,5]]],vols:[{c:"easyJet",a:[["07h25",[1]],["12h55",[3]],["17h30",[5]]],r:[["11h20",[1]],["17h00",[3]],["21h20",[5]]]},{c:"SWISS",a:[["18h00",[5]]],r:[["22h00",[5]]]}],dur:"2 h 15",prix:46,note:{fr:"SWISS vole le samedi, à partir du 26 juin.",en:"SWISS flies on Saturdays, from 26 June.",el:"Η SWISS πετά τα Σάββατα, από τις 26 Ιουνίου."}},
+ {pays:"Suisse",v:"Zurich",code:"ZRH",comp:"Edelweiss Air + Condor",st:"ok",vn:{el:"Ζυρίχη"},per:[[3,4,13,4,[1,5]],[14,4,5,5,[1,2,5]],[6,5,23,5,[1,2,3,5]],[24,5,30,10,[0,1,2,3,5]]],vols:[{c:"Edelweiss",a:[["11h35",[0]],["16h05",[1]],["13h10",[2,5]],["11h55",[3]]],r:[["15h35",[0]],["20h00",[1]],["17h00",[2,5]],["15h55",[3]]]},{c:"Condor",a:[["07h45",[1]],["15h40",[3]]],r:[["11h45",[1]],["19h40",[3]]]}],dur:"2 h 10",prix:186,note:{fr:"Condor vole du 18 mai au 19 octobre, avec quelques vendredis en plus en été.",en:"Condor flies from 18 May to 19 October, plus a few Fridays in summer.",el:"Η Condor πετά από 18 Μαΐου έως 19 Οκτωβρίου, και μερικές Παρασκευές το καλοκαίρι."}}
 ];
 const MAP=[
  {code:"PARIS",x:349.7,y:154.9,m:{fr:"Paris",en:"Paris",el:"Παρίσι"}},
- {code:"LIL",x:374.7,y:63.6,m:{fr:"Lille",en:"Lille",el:"Λιλ"}},
+ {code:"LIL",x:374.7,y:63.6,side:"L",m:{fr:"Lille",en:"Lille",el:"Λιλ"}},
  {code:"SXB",x:541.4,y:169.5,side:"L",m:{fr:"Strasbourg",en:"Strasbourg",el:"Στρασβούργο"}},
- {code:"BSL",x:533.5,y:220.1,side:"L",m:{fr:"Bâle-Mulhouse",en:"Basel-Mulhouse",el:"Βασιλεία"}},
+ {code:"BSL",x:533.5,y:220.1,hit:18,side:"L",m:{fr:"Bâle-Mulhouse",en:"Basel-Mulhouse",el:"Βασιλεία"}},
  {code:"NTE",x:211.0,y:239.3,m:{fr:"Nantes",en:"Nantes",el:"Ναντ"}},
  {code:"LYS",x:437.8,y:314.2,m:{fr:"Lyon",en:"Lyon",el:"Λυών"}},
  {code:"BOD",x:245.6,y:361.9,m:{fr:"Bordeaux",en:"Bordeaux",el:"Μπορντό"}},
  {code:"TLS",x:317.4,y:425.4,m:{fr:"Toulouse",en:"Toulouse",el:"Τουλούζη"}},
  {code:"MRS",x:456.8,y:441.3,m:{fr:"Marseille",en:"Marseille",el:"Μασσαλία"}},
- {code:"CRL",x:423.9,y:74.8,m:{fr:"Charleroi",en:"Charleroi",el:"Σαρλερουά"}},
- {code:"BRU",x:420.6,y:52.2,m:{fr:"Bruxelles",en:"Brussels",el:"Βρυξέλλες"}},
+ {code:"CRL",x:423.9,y:74.8,hit:18,hy:9,m:{fr:"Charleroi",en:"Charleroi",el:"Σαρλερουά"}},
+ {code:"BRU",x:420.6,y:52.2,hit:18,hy:-9,m:{fr:"Bruxelles",en:"Brussels",el:"Βρυξέλλες"}},
  {code:"LUX",x:483.8,y:116.0,m:{fr:"Luxembourg",en:"Luxembourg",el:"Λουξεμβούργο"}},
  {code:"GVA",x:484.3,y:291.5,side:"L",m:{fr:"Genève",en:"Geneva",el:"Γενεύη"}},
- {code:"ZRH",x:569.4,y:231.1,m:{fr:"Zurich",en:"Zurich",el:"Ζυρίχη"}}
+ {code:"ZRH",x:569.4,y:231.1,hit:18,m:{fr:"Zurich",en:"Zurich",el:"Ζυρίχη"}}
 ];
 const PAYS={France:{fr:"France",en:"France",el:"Γαλλία"},Belgique:{fr:"Belgique",en:"Belgium",el:"Βέλγιο"},Luxembourg:{fr:"Luxembourg",en:"Luxembourg",el:"Λουξεμβούργο"},Suisse:{fr:"Suisse",en:"Switzerland",el:"Ελβετία"}};
 
 const T={
- fr:{brandline:"KERKYRA WORK & PLAY · CORFOU",title:"Vols directs vers Corfou — Saison 2027",heroSub:"Trouvez la meilleure liaison directe vers l'île, depuis la France, la Belgique, le Luxembourg et la Suisse.",heroKicker:"13 villes de départ · direct · fin mars → fin octobre",sectionTitle:"Choisissez votre ville de départ",sectionSub:"Cliquez une ville sur la carte, ou utilisez les filtres ci-dessous.",filterVille:"Par ville de départ",filterJour:"Par jour de voyage",allVilles:"Toutes les villes",allJours:"Tous les jours",parisCombo:"Paris (CDG + Orly)",reset:"Réinitialiser",countOne:"{n} liaison trouvée",countMany:"{n} liaisons trouvées",outTag:"Aller",retTag:"Retour",dDays:"Jours :",dTime:"Horaire :",labelAirline:"Compagnie(s)",labelSeason:"Saison",labelDur:"Durée",priceFrom:"À partir de {p} l'aller-retour (repère 2026)",footnote:"Programme été 2027 relevé le 12 novembre 2026 sur des agrégateurs d'horaires, pas sur les sites des compagnies : à confirmer avant de réserver. Prix « dès » en aller-retour, hors bagage soute.",mapHint:"🗺️ Chaque point = une ville reliée à Corfou en direct. Cliquez pour filtrer.",cFrance:"FRANCE",cBelgique:"BELGIQUE",cSuisse:"SUISSE",corfouPin:"CORFOU",corfouSub:"Grèce · mer Ionienne",cCorse:"CORSE",ctaTitle:"Envie de vivre Corfou autrement ?",ctaText:"De l'hébergement de caractère aux activités sur-mesure, séminaires et séjours de groupe — dites-nous votre envie, on compose votre séjour et votre devis.",ctaBtn:"Recevoir mon devis Corfou ✦",topCta:"Demander un devis ✦",gateTitle:"Votre guide des vols 2027",gateText:"Avant d'explorer le guide, découvrez la vie à Corfou et suivez nos aventures sur Instagram ✨",gatePh:"votre@email.com",gateBtn:"Accéder à l'outil ✈",gateFine:"Vous serez invité à confirmer par e-mail auprès de hello@kerkyra.fr. Aucune donnée n'est stockée sur ce site.",gateErr:"Merci d'entrer une adresse e-mail valide.",devisKicker:"DEVIS SUR-MESURE",devisTitle:"Composons votre séjour à Corfou",devisText:"Hébergement, activités, séminaires ou séjours de groupe : dites-nous votre projet, on vous répond avec une proposition personnalisée.",dNom:"Nom / société",dMail:"Votre e-mail",dDates:"Période souhaitée (ex : mai 2027)",dPax:"Nombre de personnes",dMsg:"Votre projet : type d'hébergement, activités, occasion…",dSend:"Envoyer ma demande de devis ✦",dFine:"Votre message s'ouvrira dans votre messagerie, à destination de hello@kerkyra.fr.",dErr:"Merci d'indiquer un e-mail valide pour vous recontacter.",footer1:"Kerkyra Work & Play — agence réceptive à Corfou",footer2:"Document privé — Ne pas reproduire à des fins commerciales.",mailGateSubj:"Accès guide vols Corfou 2027",mailDevisSubj:"Demande de devis Corfou",gateIg:"Suivez nos aventures sur Instagram",gateContinue:"Continuer vers le guide →",selectPrompt:"👆 Choisissez une ville ou un jour ci-dessus (ou cliquez un point sur la carte) pour afficher les liaisons directes.",aboutKicker:"AGENCE RÉCEPTIVE À CORFOU",aboutTitle:"Kerkyra Work & Play, c'est nous",aboutText:"Agence réceptive (DMC) basée à Corfou, nous composons des séjours sur-mesure : hébergements de caractère, activités, séminaires et voyages de groupe. On connaît l'île par cœur — et on la partage avec passion.",aboutFollow:"Suivez-nous",stOk:"✓ Programme 2027 publié",stPart:"◐ 2027 partiel — à confirmer",stNp:"○ 2027 pas encore publié",ref26:"Jours et horaires ci-dessous : repère 2026",sFrom:"dès le",sEndUnk:"fin non publiée",sNp:"dates 2027 non publiées",car1:"Team building en quad",car2:"Sortie en catamaran",car3:"Road trip en Vespa",car4:"Cuisine locale et vins de Corfou",updateNote:"🔄 Programme 2027 encore incomplet : ce guide est mis à jour régulièrement, au fil des annonces des compagnies. Dernier relevé : 12 novembre 2026."},
- en:{brandline:"KERKYRA WORK & PLAY · CORFU",title:"Direct flights to Corfu — 2027 season",heroSub:"Find the best direct connection to the island, from France, Belgium, Luxembourg and Switzerland.",heroKicker:"13 departure cities · direct · late March → late October",sectionTitle:"Choose your departure city",sectionSub:"Click a city on the map, or use the filters below.",filterVille:"By departure city",filterJour:"By travel day",allVilles:"All cities",allJours:"All days",parisCombo:"Paris (CDG + Orly)",reset:"Reset",countOne:"{n} connection found",countMany:"{n} connections found",outTag:"Outbound",retTag:"Return",dDays:"Days:",dTime:"Time:",labelAirline:"Airline(s)",labelSeason:"Season",labelDur:"Duration",priceFrom:"From {p} round-trip (2026 reference)",footnote:"Summer 2027 schedule collected on 12 November 2026 from timetable aggregators, not from the airlines' own sites: please confirm before booking. 'From' prices are round-trip, excluding checked baggage.",mapHint:"🗺️ Each dot = a city with a direct flight to Corfu. Click to filter.",cFrance:"FRANCE",cBelgique:"BELGIUM",cSuisse:"SWITZERLAND",corfouPin:"CORFU",corfouSub:"Greece · Ionian Sea",cCorse:"CORSICA",ctaTitle:"Fancy experiencing Corfu differently?",ctaText:"From characterful stays to tailor-made activities, seminars and group trips — tell us your idea and we'll craft your trip and quote.",ctaBtn:"Get my Corfu quote ✦",topCta:"Get a quote ✦",gateTitle:"Your 2027 flights guide",gateText:"Before exploring the guide, discover life in Corfu and follow our adventures on Instagram ✨",gatePh:"your@email.com",gateBtn:"Access the tool ✈",gateFine:"You'll be asked to confirm by email at hello@kerkyra.fr. No data is stored on this site.",gateErr:"Please enter a valid email address.",devisKicker:"TAILOR-MADE QUOTE",devisTitle:"Let's craft your Corfu stay",devisText:"Accommodation, activities, seminars or group trips: tell us your project and we'll reply with a personalised proposal.",dNom:"Name / company",dMail:"Your email",dDates:"Preferred dates (e.g. May 2027)",dPax:"Number of people",dMsg:"Your project: type of stay, activities, occasion…",dSend:"Send my quote request ✦",dFine:"Your message will open in your email app, addressed to hello@kerkyra.fr.",dErr:"Please provide a valid email so we can reach you.",footer1:"Kerkyra Work & Play — destination agency in Corfu",footer2:"Private document — Do not reproduce for commercial purposes.",mailGateSubj:"Access Corfu flights guide 2027",mailDevisSubj:"Corfu quote request",gateIg:"Follow our adventures on Instagram",gateContinue:"Continue to the guide →",selectPrompt:"👆 Pick a city or a day above (or click a dot on the map) to see the direct connections.",aboutKicker:"DESTINATION AGENCY IN CORFU",aboutTitle:"Kerkyra Work & Play, that's us",aboutText:"A destination agency (DMC) based in Corfu, we craft tailor-made stays: characterful accommodation, activities, seminars and group trips. We know the island by heart — and share it with passion.",aboutFollow:"Follow us",stOk:"✓ 2027 schedule published",stPart:"◐ 2027 partial — to be confirmed",stNp:"○ 2027 not yet published",ref26:"Days and times below: 2026 reference",sFrom:"from",sEndUnk:"end date not published",sNp:"2027 dates not published",car1:"Quad team building",car2:"Catamaran outing",car3:"Vespa road trip",car4:"Local cooking and Corfu wines",updateNote:"🔄 The 2027 schedule is not complete yet: this guide is updated regularly as airlines make their announcements. Last checked: 12 November 2026."},
- el:{brandline:"KERKYRA WORK & PLAY · ΚΕΡΚΥΡΑ",title:"Απευθείας πτήσεις για την Κέρκυρα — Σεζόν 2027",heroSub:"Βρείτε την καλύτερη απευθείας σύνδεση για το νησί, από Γαλλία, Βέλγιο, Λουξεμβούργο και Ελβετία.",heroKicker:"13 πόλεις αναχώρησης · απευθείας · τέλη Μαρτίου → τέλη Οκτωβρίου",sectionTitle:"Επιλέξτε την πόλη αναχώρησης",sectionSub:"Κάντε κλικ σε μια πόλη στον χάρτη ή χρησιμοποιήστε τα φίλτρα.",filterVille:"Ανά πόλη αναχώρησης",filterJour:"Ανά ημέρα ταξιδιού",allVilles:"Όλες οι πόλεις",allJours:"Όλες οι ημέρες",parisCombo:"Παρίσι (CDG + Orly)",reset:"Επαναφορά",countOne:"{n} σύνδεση βρέθηκε",countMany:"{n} συνδέσεις βρέθηκαν",outTag:"Μετάβαση",retTag:"Επιστροφή",dDays:"Ημέρες:",dTime:"Ώρα:",labelAirline:"Αεροπορική",labelSeason:"Σεζόν",labelDur:"Διάρκεια",priceFrom:"Από {p} με επιστροφή (αναφορά 2026)",footnote:"Το πρόγραμμα καλοκαιριού 2027 συλλέχθηκε στις 12 Νοεμβρίου 2026 από συγκεντρωτικές πηγές δρομολογίων και όχι από τους ιστότοπους των αεροπορικών: επιβεβαιώστε πριν από την κράτηση. Τιμές «από» με επιστροφή, χωρίς αποσκευές.",mapHint:"🗺️ Κάθε σημείο = πόλη με απευθείας πτήση για την Κέρκυρα. Κάντε κλικ για φιλτράρισμα.",cFrance:"ΓΑΛΛΙΑ",cBelgique:"ΒΕΛΓΙΟ",cSuisse:"ΕΛΒΕΤΙΑ",corfouPin:"ΚΕΡΚΥΡΑ",corfouSub:"Ελλάδα · Ιόνιο Πέλαγος",cCorse:"ΚΟΡΣΙΚΗ",ctaTitle:"Θέλετε να ζήσετε την Κέρκυρα αλλιώς;",ctaText:"Από μοναδικά καταλύματα έως δραστηριότητες κατά παραγγελία, σεμινάρια και ομαδικά ταξίδια — πείτε μας την ιδέα σας και ετοιμάζουμε το ταξίδι και την προσφορά σας.",ctaBtn:"Ζητήστε προσφορά για την Κέρκυρα ✦",topCta:"Ζητήστε προσφορά ✦",gateTitle:"Ο οδηγός πτήσεων 2027",gateText:"Πριν εξερευνήσετε τον οδηγό, ανακαλύψτε τη ζωή στην Κέρκυρα και ακολουθήστε μας στο Instagram ✨",gatePh:"email σας",gateBtn:"Πρόσβαση στο εργαλείο ✈",gateFine:"Θα λάβετε επιβεβαίωση στο hello@kerkyra.fr. Δεν αποθηκεύονται δεδομένα σε αυτόν τον ιστότοπο.",gateErr:"Παρακαλώ εισάγετε έγκυρο email.",devisKicker:"ΠΡΟΣΦΟΡΑ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ",devisTitle:"Σχεδιάζουμε το ταξίδι σας στην Κέρκυρα",devisText:"Κατάλυμα, δραστηριότητες, σεμινάρια ή ομαδικά ταξίδια: πείτε μας το έργο σας και απαντάμε με εξατομικευμένη πρόταση.",dNom:"Όνομα / εταιρεία",dMail:"Το email σας",dDates:"Επιθυμητή περίοδος (π.χ. Μάιος 2027)",dPax:"Αριθμός ατόμων",dMsg:"Το έργο σας: τύπος καταλύματος, δραστηριότητες, περίσταση…",dSend:"Αποστολή αιτήματος προσφοράς ✦",dFine:"Το μήνυμα θα ανοίξει στην εφαρμογή email σας, προς hello@kerkyra.fr.",dErr:"Παρακαλώ δώστε έγκυρο email για να επικοινωνήσουμε.",footer1:"Kerkyra Work & Play — ταξιδιωτικό γραφείο στην Κέρκυρα",footer2:"Ιδιωτικό έγγραφο — Απαγορεύεται η αναπαραγωγή για εμπορικούς σκοπούς.",mailGateSubj:"Πρόσβαση οδηγό πτήσεων Κέρκυρα 2027",mailDevisSubj:"Αίτημα προσφοράς Κέρκυρα",gateIg:"Ακολουθήστε τις περιπέτειές μας στο Instagram",gateContinue:"Συνέχεια στον οδηγό →",selectPrompt:"👆 Επιλέξτε πόλη ή ημέρα παραπάνω (ή κάντε κλικ σε σημείο στον χάρτη) για να δείτε τις απευθείας συνδέσεις.",aboutKicker:"ΤΑΞΙΔΙΩΤΙΚΟ ΓΡΑΦΕΙΟ ΣΤΗΝ ΚΕΡΚΥΡΑ",aboutTitle:"Kerkyra Work & Play — αυτοί είμαστε",aboutText:"Ταξιδιωτικό γραφείο (DMC) με έδρα την Κέρκυρα, σχεδιάζουμε ταξίδια κατά παραγγελία: μοναδικά καταλύματα, δραστηριότητες, σεμινάρια και ομαδικά ταξίδια. Ξέρουμε το νησί απ' έξω — και το μοιραζόμαστε με πάθος.",aboutFollow:"Ακολουθήστε μας",stOk:"✓ Πρόγραμμα 2027 δημοσιευμένο",stPart:"◐ 2027 μερικό — προς επιβεβαίωση",stNp:"○ 2027 δεν έχει δημοσιευθεί",ref26:"Ημέρες και ώρες παρακάτω: αναφορά 2026",sFrom:"από",sEndUnk:"λήξη μη δημοσιευμένη",sNp:"ημερομηνίες 2027 μη δημοσιευμένες",car1:"Team building με γουρούνες ATV",car2:"Εκδρομή με καταμαράν",car3:"Road trip με Vespa",car4:"Τοπική κουζίνα και κρασιά της Κέρκυρας",updateNote:"🔄 Το πρόγραμμα 2027 δεν είναι ακόμη πλήρες: ο οδηγός ενημερώνεται τακτικά, καθώς οι αεροπορικές ανακοινώνουν τα δρομολόγιά τους. Τελευταίος έλεγχος: 12 Νοεμβρίου 2026."}
+ fr:{brandline:"KERKYRA WORK & PLAY · CORFOU",title:"Vols directs vers Corfou — Saison 2027",heroSub:"Trouvez la meilleure liaison directe vers l'île, depuis la France, la Belgique, le Luxembourg et la Suisse.",heroKicker:"13 villes de départ · direct · fin mars → fin octobre",sectionTitle:"Choisissez votre ville de départ",sectionSub:"Cliquez une ville sur la carte, ou utilisez les filtres ci-dessous.",filterVille:"Par ville de départ",filterJour:"Par jour de voyage",allVilles:"Toutes les villes",allJours:"Tous les jours",parisCombo:"Paris (CDG + Orly)",reset:"Réinitialiser",countOne:"{n} liaison trouvée",countMany:"{n} liaisons trouvées",outTag:"Aller",retTag:"Retour",dDays:"Jours :",dTime:"Horaire :",labelAirline:"Compagnie(s)",labelSeason:"Saison",labelDur:"Durée",priceFrom:"Dès {p} l'aller simple",footnote:"Programme été 2027 relevé le {d} sur un comparateur de vols, pas sur les sites des compagnies : à confirmer avant de réserver. Prix « dès » par personne, aller simple, hors bagage soute.",mapHint:"🗺️ Chaque point = une ville reliée à Corfou en direct. Cliquez pour filtrer.",cFrance:"FRANCE",cBelgique:"BELGIQUE",cSuisse:"SUISSE",corfouPin:"CORFOU",corfouSub:"Grèce · mer Ionienne",cCorse:"CORSE",ctaTitle:"Envie de vivre Corfou autrement ?",ctaText:"De l'hébergement de caractère aux activités sur-mesure, séminaires et séjours de groupe — dites-nous votre envie, on compose votre séjour et votre devis.",ctaBtn:"Recevoir mon devis Corfou ✦",topCta:"Demander un devis ✦",gateTitle:"Votre guide des vols 2027",gateText:"Avant d'explorer le guide, découvrez la vie à Corfou et suivez nos aventures sur Instagram ✨",gatePh:"votre@email.com",gateBtn:"Accéder à l'outil ✈",gateFine:"Vous serez invité à confirmer par e-mail auprès de hello@kerkyra.fr. Aucune donnée n'est stockée sur ce site.",gateErr:"Merci d'entrer une adresse e-mail valide.",devisKicker:"DEVIS SUR-MESURE",devisTitle:"Composons votre séjour à Corfou",devisText:"Hébergement, activités, séminaires ou séjours de groupe : dites-nous votre projet, on vous répond avec une proposition personnalisée.",dNom:"Nom / société",dMail:"Votre e-mail",dDates:"Période souhaitée (ex : mai 2027)",dPax:"Nombre de personnes",dMsg:"Votre projet : type d'hébergement, activités, occasion…",dSend:"Envoyer ma demande de devis ✦",dFine:"Votre message s'ouvrira dans votre messagerie, à destination de hello@kerkyra.fr.",dErr:"Merci d'indiquer un e-mail valide pour vous recontacter.",footer1:"Kerkyra Work & Play — agence réceptive à Corfou",footer2:"Document privé — Ne pas reproduire à des fins commerciales.",mailGateSubj:"Accès guide vols Corfou 2027",mailDevisSubj:"Demande de devis Corfou",gateIg:"Suivez nos aventures sur Instagram",gateContinue:"Continuer vers le guide →",selectPrompt:"👆 Choisissez une ville ou un jour ci-dessus (ou cliquez un point sur la carte) pour afficher les liaisons directes.",aboutKicker:"AGENCE RÉCEPTIVE À CORFOU",aboutTitle:"Kerkyra Work & Play, c'est nous",aboutText:"Agence réceptive (DMC) basée à Corfou, nous composons des séjours sur-mesure : hébergements de caractère, activités, séminaires et voyages de groupe. On connaît l'île par cœur — et on la partage avec passion.",aboutFollow:"Suivez-nous",stOk:"✓ Programme 2027 publié",stPart:"◐ 2027 partiel — à confirmer",stNp:"○ 2027 pas encore publié",car1:"Team building en quad",car2:"Sortie en catamaran",car3:"Road trip en Vespa",car4:"Cuisine locale et vins de Corfou",updateNote:"🔄 Vols mis à jour le {d}. Les compagnies ajustent encore leur programme 2027 : ce guide est actualisé régulièrement.",daysTitle:"Jours de vol",sSale:"suite pas encore en vente",noneDay:"Pas de vol direct ce jour-là. Voici les jours desservis :",tblTitle:"Tous les vols directs vers Corfou en 2027 (tableau)",tblHead:["Départ","Compagnie(s)","Saison 2027","Jours","Départ vers Corfou"],daily:"tous les jours",faqTitle:"Questions fréquentes",faq:[["Quelles villes ont un vol direct pour Corfou en 2027 ?","France : {fr}. Belgique : {be}. Luxembourg : {lu}. Suisse : {ch}. Relevé du {d}."],["Combien de temps dure le vol pour Corfou ?","Entre 2 h et 3 h environ en vol direct, selon la ville de départ."],["Quel est l'aéroport de Corfou ?","L'aéroport Ioannis Kapodistrias (code CFU), situé tout près de la ville de Corfou."],["Quand peut-on partir en vol direct ?","Les vols directs sont saisonniers : les premiers reprennent fin mars et les derniers s'arrêtent fin octobre. L'offre est la plus large en juillet et août."],["Qui organise le séjour sur place ?","Kerkyra Work & Play, agence réceptive basée à Corfou : hébergement, activités, séminaires et séjours de groupe. Contact : hello@kerkyra.fr."]],sentMsg:"Votre messagerie doit s'ouvrir avec la demande prête à envoyer. Rien ne s'ouvre ? Copiez votre demande et envoyez-la à hello@kerkyra.fr.",copyBtn:"Copier ma demande",copied:"Demande copiée ✓"},
+ en:{brandline:"KERKYRA WORK & PLAY · CORFU",title:"Direct flights to Corfu — 2027 season",heroSub:"Find the best direct connection to the island, from France, Belgium, Luxembourg and Switzerland.",heroKicker:"13 departure cities · direct · late March → late October",sectionTitle:"Choose your departure city",sectionSub:"Click a city on the map, or use the filters below.",filterVille:"By departure city",filterJour:"By travel day",allVilles:"All cities",allJours:"All days",parisCombo:"Paris (CDG + Orly)",reset:"Reset",countOne:"{n} connection found",countMany:"{n} connections found",outTag:"Outbound",retTag:"Return",dDays:"Days:",dTime:"Time:",labelAirline:"Airline(s)",labelSeason:"Season",labelDur:"Duration",priceFrom:"From {p} one-way",footnote:"Summer 2027 schedule collected on {d} from a flight comparison service, not from the airlines' own sites: please confirm before booking. 'From' prices are one-way, per person, excluding checked baggage.",mapHint:"🗺️ Each dot = a city with a direct flight to Corfu. Click to filter.",cFrance:"FRANCE",cBelgique:"BELGIUM",cSuisse:"SWITZERLAND",corfouPin:"CORFU",corfouSub:"Greece · Ionian Sea",cCorse:"CORSICA",ctaTitle:"Fancy experiencing Corfu differently?",ctaText:"From characterful stays to tailor-made activities, seminars and group trips — tell us your idea and we'll craft your trip and quote.",ctaBtn:"Get my Corfu quote ✦",topCta:"Get a quote ✦",gateTitle:"Your 2027 flights guide",gateText:"Before exploring the guide, discover life in Corfu and follow our adventures on Instagram ✨",gatePh:"your@email.com",gateBtn:"Access the tool ✈",gateFine:"You'll be asked to confirm by email at hello@kerkyra.fr. No data is stored on this site.",gateErr:"Please enter a valid email address.",devisKicker:"TAILOR-MADE QUOTE",devisTitle:"Let's craft your Corfu stay",devisText:"Accommodation, activities, seminars or group trips: tell us your project and we'll reply with a personalised proposal.",dNom:"Name / company",dMail:"Your email",dDates:"Preferred dates (e.g. May 2027)",dPax:"Number of people",dMsg:"Your project: type of stay, activities, occasion…",dSend:"Send my quote request ✦",dFine:"Your message will open in your email app, addressed to hello@kerkyra.fr.",dErr:"Please provide a valid email so we can reach you.",footer1:"Kerkyra Work & Play — destination agency in Corfu",footer2:"Private document — Do not reproduce for commercial purposes.",mailGateSubj:"Access Corfu flights guide 2027",mailDevisSubj:"Corfu quote request",gateIg:"Follow our adventures on Instagram",gateContinue:"Continue to the guide →",selectPrompt:"👆 Pick a city or a day above (or click a dot on the map) to see the direct connections.",aboutKicker:"DESTINATION AGENCY IN CORFU",aboutTitle:"Kerkyra Work & Play, that's us",aboutText:"A destination agency (DMC) based in Corfu, we craft tailor-made stays: characterful accommodation, activities, seminars and group trips. We know the island by heart — and share it with passion.",aboutFollow:"Follow us",stOk:"✓ 2027 schedule published",stPart:"◐ 2027 partial — to be confirmed",stNp:"○ 2027 not yet published",car1:"Quad team building",car2:"Catamaran outing",car3:"Vespa road trip",car4:"Local cooking and Corfu wines",updateNote:"🔄 Flights updated on {d}. Airlines are still adjusting their 2027 schedules: this guide is updated regularly.",daysTitle:"Flying days",sSale:"later dates not on sale yet",noneDay:"No direct flight on that day. Here are the days served:",tblTitle:"All direct flights to Corfu in 2027 (table)",tblHead:["From","Airline(s)","2027 season","Days","Departure to Corfu"],daily:"every day",faqTitle:"Frequently asked questions",faq:[["Which cities have a direct flight to Corfu in 2027?","France: {fr}. Belgium: {be}. Luxembourg: {lu}. Switzerland: {ch}. Checked on {d}."],["How long is the flight to Corfu?","About 2 to 3 hours non-stop, depending on the departure city."],["Which airport serves Corfu?","Ioannis Kapodistrias Airport (code CFU), right next to Corfu Town."],["When do direct flights operate?","Direct flights are seasonal: the first resume in late March and the last end in late October. July and August offer the widest choice."],["Who can organise the stay on the island?","Kerkyra Work & Play, a destination agency based in Corfu: accommodation, activities, seminars and group trips. Contact: hello@kerkyra.fr."]],sentMsg:"Your email app should open with the request ready to send. Nothing opens? Copy your request and send it to hello@kerkyra.fr.",copyBtn:"Copy my request",copied:"Request copied ✓"},
+ el:{brandline:"KERKYRA WORK & PLAY · ΚΕΡΚΥΡΑ",title:"Απευθείας πτήσεις για την Κέρκυρα — Σεζόν 2027",heroSub:"Βρείτε την καλύτερη απευθείας σύνδεση για το νησί, από Γαλλία, Βέλγιο, Λουξεμβούργο και Ελβετία.",heroKicker:"13 πόλεις αναχώρησης · απευθείας · τέλη Μαρτίου → τέλη Οκτωβρίου",sectionTitle:"Επιλέξτε την πόλη αναχώρησης",sectionSub:"Κάντε κλικ σε μια πόλη στον χάρτη ή χρησιμοποιήστε τα φίλτρα.",filterVille:"Ανά πόλη αναχώρησης",filterJour:"Ανά ημέρα ταξιδιού",allVilles:"Όλες οι πόλεις",allJours:"Όλες οι ημέρες",parisCombo:"Παρίσι (CDG + Orly)",reset:"Επαναφορά",countOne:"{n} σύνδεση βρέθηκε",countMany:"{n} συνδέσεις βρέθηκαν",outTag:"Μετάβαση",retTag:"Επιστροφή",dDays:"Ημέρες:",dTime:"Ώρα:",labelAirline:"Αεροπορική",labelSeason:"Σεζόν",labelDur:"Διάρκεια",priceFrom:"Από {p} απλή μετάβαση",footnote:"Το πρόγραμμα καλοκαιριού 2027 συλλέχθηκε στις {d} από υπηρεσία σύγκρισης πτήσεων και όχι από τους ιστότοπους των αεροπορικών: επιβεβαιώστε πριν από την κράτηση. Τιμές «από» ανά άτομο, απλή μετάβαση, χωρίς αποσκευές.",mapHint:"🗺️ Κάθε σημείο = πόλη με απευθείας πτήση για την Κέρκυρα. Κάντε κλικ για φιλτράρισμα.",cFrance:"ΓΑΛΛΙΑ",cBelgique:"ΒΕΛΓΙΟ",cSuisse:"ΕΛΒΕΤΙΑ",corfouPin:"ΚΕΡΚΥΡΑ",corfouSub:"Ελλάδα · Ιόνιο Πέλαγος",cCorse:"ΚΟΡΣΙΚΗ",ctaTitle:"Θέλετε να ζήσετε την Κέρκυρα αλλιώς;",ctaText:"Από μοναδικά καταλύματα έως δραστηριότητες κατά παραγγελία, σεμινάρια και ομαδικά ταξίδια — πείτε μας την ιδέα σας και ετοιμάζουμε το ταξίδι και την προσφορά σας.",ctaBtn:"Ζητήστε προσφορά για την Κέρκυρα ✦",topCta:"Ζητήστε προσφορά ✦",gateTitle:"Ο οδηγός πτήσεων 2027",gateText:"Πριν εξερευνήσετε τον οδηγό, ανακαλύψτε τη ζωή στην Κέρκυρα και ακολουθήστε μας στο Instagram ✨",gatePh:"email σας",gateBtn:"Πρόσβαση στο εργαλείο ✈",gateFine:"Θα λάβετε επιβεβαίωση στο hello@kerkyra.fr. Δεν αποθηκεύονται δεδομένα σε αυτόν τον ιστότοπο.",gateErr:"Παρακαλώ εισάγετε έγκυρο email.",devisKicker:"ΠΡΟΣΦΟΡΑ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ",devisTitle:"Σχεδιάζουμε το ταξίδι σας στην Κέρκυρα",devisText:"Κατάλυμα, δραστηριότητες, σεμινάρια ή ομαδικά ταξίδια: πείτε μας το έργο σας και απαντάμε με εξατομικευμένη πρόταση.",dNom:"Όνομα / εταιρεία",dMail:"Το email σας",dDates:"Επιθυμητή περίοδος (π.χ. Μάιος 2027)",dPax:"Αριθμός ατόμων",dMsg:"Το έργο σας: τύπος καταλύματος, δραστηριότητες, περίσταση…",dSend:"Αποστολή αιτήματος προσφοράς ✦",dFine:"Το μήνυμα θα ανοίξει στην εφαρμογή email σας, προς hello@kerkyra.fr.",dErr:"Παρακαλώ δώστε έγκυρο email για να επικοινωνήσουμε.",footer1:"Kerkyra Work & Play — ταξιδιωτικό γραφείο στην Κέρκυρα",footer2:"Ιδιωτικό έγγραφο — Απαγορεύεται η αναπαραγωγή για εμπορικούς σκοπούς.",mailGateSubj:"Πρόσβαση οδηγό πτήσεων Κέρκυρα 2027",mailDevisSubj:"Αίτημα προσφοράς Κέρκυρα",gateIg:"Ακολουθήστε τις περιπέτειές μας στο Instagram",gateContinue:"Συνέχεια στον οδηγό →",selectPrompt:"👆 Επιλέξτε πόλη ή ημέρα παραπάνω (ή κάντε κλικ σε σημείο στον χάρτη) για να δείτε τις απευθείας συνδέσεις.",aboutKicker:"ΤΑΞΙΔΙΩΤΙΚΟ ΓΡΑΦΕΙΟ ΣΤΗΝ ΚΕΡΚΥΡΑ",aboutTitle:"Kerkyra Work & Play — αυτοί είμαστε",aboutText:"Ταξιδιωτικό γραφείο (DMC) με έδρα την Κέρκυρα, σχεδιάζουμε ταξίδια κατά παραγγελία: μοναδικά καταλύματα, δραστηριότητες, σεμινάρια και ομαδικά ταξίδια. Ξέρουμε το νησί απ' έξω — και το μοιραζόμαστε με πάθος.",aboutFollow:"Ακολουθήστε μας",stOk:"✓ Πρόγραμμα 2027 δημοσιευμένο",stPart:"◐ 2027 μερικό — προς επιβεβαίωση",stNp:"○ 2027 δεν έχει δημοσιευθεί",car1:"Team building με γουρούνες ATV",car2:"Εκδρομή με καταμαράν",car3:"Road trip με Vespa",car4:"Τοπική κουζίνα και κρασιά της Κέρκυρας",updateNote:"🔄 Οι πτήσεις ενημερώθηκαν στις {d}. Οι αεροπορικές προσαρμόζουν ακόμη το πρόγραμμα 2027: ο οδηγός ενημερώνεται τακτικά.",daysTitle:"Ημέρες πτήσεων",sSale:"οι επόμενες ημερομηνίες δεν πωλούνται ακόμη",noneDay:"Δεν υπάρχει απευθείας πτήση αυτή την ημέρα. Οι ημέρες πτήσεων:",tblTitle:"Όλες οι απευθείας πτήσεις για την Κέρκυρα το 2027 (πίνακας)",tblHead:["Αναχώρηση","Αεροπορική","Σεζόν 2027","Ημέρες","Αναχώρηση για Κέρκυρα"],daily:"κάθε μέρα",faqTitle:"Συχνές ερωτήσεις",faq:[["Ποιες πόλεις έχουν απευθείας πτήση για την Κέρκυρα το 2027;","Γαλλία: {fr}. Βέλγιο: {be}. Λουξεμβούργο: {lu}. Ελβετία: {ch}. Έλεγχος: {d}."],["Πόσο διαρκεί η πτήση για την Κέρκυρα;","Περίπου 2 έως 3 ώρες απευθείας, ανάλογα με την πόλη αναχώρησης."],["Ποιο είναι το αεροδρόμιο της Κέρκυρας;","Το αεροδρόμιο «Ιωάννης Καποδίστριας» (κωδικός CFU), δίπλα στην πόλη της Κέρκυρας."],["Πότε πραγματοποιούνται απευθείας πτήσεις;","Οι απευθείας πτήσεις είναι εποχικές: αρχίζουν στα τέλη Μαρτίου και σταματούν στα τέλη Οκτωβρίου. Τον Ιούλιο και τον Αύγουστο υπάρχουν οι περισσότερες επιλογές."],["Ποιος οργανώνει τη διαμονή στο νησί;","Η Kerkyra Work & Play, ταξιδιωτικό γραφείο με έδρα την Κέρκυρα: κατάλυμα, δραστηριότητες, σεμινάρια και ομαδικά ταξίδια. Επικοινωνία: hello@kerkyra.fr."]],sentMsg:"Η εφαρμογή email σας θα ανοίξει με το αίτημα έτοιμο. Δεν ανοίγει; Αντιγράψτε το αίτημα και στείλτε το στο hello@kerkyra.fr.",copyBtn:"Αντιγραφή αιτήματος",copied:"Αντιγράφηκε ✓"}
 };
 
 let lang="fr";
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const nameOf=(f,l)=>(f.vn&&f.vn[l])?f.vn[l]:f.v;
-function fmtSeason(f,l){const y=2027,t=T[l],dm=o=>(o.d?o.d+(o.d===1&&l==="fr"?"er":"")+" ":"")+MON[l][o.m];
-  if(f.deb&&f.fin)return dm(f.deb)+" → "+dm(f.fin)+" "+y;
-  if(f.deb)return t.sFrom+" "+dm(f.deb)+" "+y+" · "+t.sEndUnk;
-  return t.sNp;}
+const RELEVE={fr:"31 décembre 2026",en:"31 December 2026",el:"31 Δεκεμβρίου 2026"},SAISON=2027;
 const ST_KEY={ok:"stOk",part:"stPart",np:"stNp"};
-function timeText(seg,l){let s=seg.slots.map(x=>SLOT[x][l]).join(' → ');
-  if(seg.range)s+=" (≈ "+seg.range+")"; else if(seg.from)s+=" ("+FROMW[l]+" "+seg.from+")"; return s;}
+const dm=(d,m,l)=>d+(d===1&&l==="fr"?"er":"")+" "+MON[l][m];
+// Une période = [jour, mois, jour, mois, [jours de vol, 0 = lundi]]
+// Horaires d'une compagnie = [[heure, [jours]], …] ; les jours sont omis quand l'horaire vaut pour tous
+const hours=(h,l)=>h.map(x=>(x[1]?x[1].map(i=>DOW[l][i]).join(', ')+' ':'')+(l==='fr'?x[0]:x[0].replace(/h/g,':'))).join(' · ');
+const allDays=f=>[...new Set(f.per.flatMap(p=>p[4]))].sort();
+function fmtSeason(f,l){const p=f.per[0],q=f.per[f.per.length-1];
+  return dm(p[0],p[1],l)+" → "+dm(q[2],q[3],l)+" "+SAISON+(f.finVente?" · "+T[l].sSale:"");}
 function daysHtml(days,l){return '<div class="days">'+DOW[l].map((d,i)=>'<span class="day'+(days.includes(i)?' on':'')+'">'+d+'</span>').join('')+'</div>';}
+function perHtml(per,l){return per.map(p=>'<div class="perh">'+(p[0]===p[2]&&p[1]===p[3]?dm(p[0],p[1],l):dm(p[0],p[1],l)+' → '+dm(p[2],p[3],l))+'</div>'+daysHtml(p[4],l)).join('');}
 function card(f,l){const t=T[l],cn=nameOf(f,l),co=CORFOU[l];
-  const dir=(head,seg)=>'<div class="dir"><div class="dirh"><span class="tag'+(seg===f.ret?' ret':'')+'">'+(seg===f.ret?t.retTag:t.outTag)+'</span>'+head+'</div>'+daysHtml(f.days,l)+'<div class="drow"><b>'+t.dTime+'</b> '+timeText(seg,l)+'</div></div>';
+  const dir=(tag,cls,head,key)=>'<div class="dir"><div class="dirh"><span class="tag'+cls+'">'+tag+'</span>'+head+'</div>'
+    +f.vols.filter(v=>v[key]).map(v=>'<div class="drow"><b>'+v.c+'</b> '+hours(v[key],l)+'</div>').join('')+'</div>';
   return '<div class="flight"><div class="pays">'+PAYS[f.pays][l]+'</div><h3>'+cn+' ⇄ '+co+'</h3><span class="airline">'+f.comp+'</span><span class="st st-'+f.st+'">'+t[ST_KEY[f.st]]+'</span>'
-   +(f.ref26?'<div class="ref26">'+t.ref26+'</div>':'')
-   +'<div class="dirs">'+dir(cn+' → '+co,f.out)+dir(co+' → '+cn,f.ret)+'</div>'
-   +'<div class="meta"><span class="price">'+t.priceFrom.replace('{p}','<span class="amt">'+f.prix+'</span>')+'</span><br>'
-   +'<b>'+t.labelDur+' :</b> '+f.dur+' · <b>'+t.labelSeason+' :</b> '+fmtSeason(f,l)+(f.note?'<div class="fnote">'+f.note[l]+'</div>':'')+'</div></div>';
+   +'<div class="per"><div class="pert">'+t.daysTitle+'</div>'+perHtml(f.per,l)+'</div>'
+   +'<div class="dirs">'+dir(t.outTag,'',cn+' → '+co,'a')+dir(t.retTag,' ret',co+' → '+cn,'r')+'</div>'
+   +'<div class="meta"><span class="price">'+t.priceFrom.replace('{p}','<span class="amt">'+f.prix+' €</span>')+'</span><br>'
+   +'<b>'+t.labelDur+' :</b> ≈ '+f.dur+' · <b>'+t.labelSeason+' :</b> '+fmtSeason(f,l)+(f.note?'<div class="fnote">'+f.note[l]+'</div>':'')+'</div></div>';
 }
+// Contenu texte complet (tableau + FAQ), partagé par la page et par outils/prerendu.js
+const listJ=(a,l)=>a.length===7?T[l].daily:a.map(i=>DOW[l][i]).join(', ');
+function tableHtml(l){const t=T[l];return '<table><thead><tr>'+t.tblHead.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'
+  +FLIGHTS.map(f=>'<tr><th>'+nameOf(f,l)+' ('+f.code+')</th><td>'+f.comp+'</td><td>'+fmtSeason(f,l)+'</td><td>'
+    +f.per.map(p=>(f.per.length>1?dm(p[0],p[1],l)+' → '+dm(p[2],p[3],l)+' : ':'')+listJ(p[4],l)).join('<br>')+'</td><td>'
+    +f.vols.filter(v=>v.a).map(v=>(f.vols.length>1?v.c+' : ':'')+hours(v.a,l)).join('<br>')+'</td></tr>').join('')+'</tbody></table>';}
+function faqData(l){const names=p=>FLIGHTS.filter(f=>p.includes(f.pays)).map(f=>nameOf(f,l)).join(', ');
+  return T[l].faq.map(x=>[x[0],x[1].replace('{fr}',names(['France'])).replace('{be}',names(['Belgique'])).replace('{lu}',names(['Luxembourg'])).replace('{ch}',names(['Suisse'])).replace('{d}',RELEVE[l])]);}
+function faqHtml(l){return faqData(l).map(x=>'<h3>'+x[0]+'</h3><p>'+x[1]+'</p>').join('');}
 const grid=$('#grid'),countEl=$('#count'),fVille=$('#fVille'),fJour=$('#fJour');
 function render(){const vi=fVille.value,ji=fJour.value,t=T[lang];
   if(vi===""&&ji===""){grid.innerHTML='<div class="empty">'+t.selectPrompt+'</div>';countEl.textContent='';$$('.mk').forEach(g=>g.classList.remove('active'));return;}
   let list=FLIGHTS.slice();
   if(vi==="PARIS")list=list.filter(f=>f.group==="Paris");else if(vi!=="")list=list.filter(f=>f.code===vi);
-  if(ji!=="")list=list.filter(f=>f.days.includes(parseInt(ji)));
+  const base=list;if(ji!=="")list=list.filter(f=>allDays(f).includes(parseInt(ji)));
   $$('.mk').forEach(g=>{const c=g.getAttribute('data-code');g.classList.toggle('active',vi!=="" && c===vi);});
-  if(list.length===0){grid.innerHTML='<div class="empty">—</div>';countEl.textContent='';return;}
+  if(list.length===0){// aucun vol ce jour-là : dire quels jours la ville est desservie
+    grid.innerHTML='<div class="empty">'+t.noneDay+'</div>'+base.map(f=>card(f,lang)).join('');countEl.textContent='';return;}
   countEl.textContent=(list.length>1?t.countMany:t.countOne).replace('{n}',list.length);
   grid.innerHTML=list.map(f=>card(f,lang)).join('');
 }
@@ -557,15 +638,16 @@ function buildJourSelect(){const t=T[lang],prev=fJour.value;let h='<option value
   full[lang].forEach((d,i)=>{h+='<option value="'+i+'">'+d+'</option>';});fVille;fJour.innerHTML=h;fJour.value=prev;}
 function buildMarkers(){const mk=$('#markers');mk.innerHTML='';MAP.forEach(m=>{
   const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","mk");g.setAttribute("data-code",m.code);
-  var lft=m.side==='L';g.innerHTML='<circle cx="'+m.x+'" cy="'+m.y+'" r="6" fill="#028a95" stroke="#fff" stroke-width="1.6"/><text x="'+(m.x+(lft?-11:11))+'" y="'+(m.y+4)+'" text-anchor="'+(lft?'end':'start')+'">'+m.m[lang]+'</text>';
+  var lft=m.side==='L';g.innerHTML='<circle class="hit" cx="'+m.x+'" cy="'+(m.y+(m.hy||0))+'" r="'+(m.hit||22)+'" fill="transparent"/><circle class="dot" cx="'+m.x+'" cy="'+m.y+'" r="6" fill="#028a95" stroke="#fff" stroke-width="1.6"/><text x="'+(m.x+(lft?-11:11))+'" y="'+(m.y+4)+'" text-anchor="'+(lft?'end':'start')+'">'+m.m[lang]+'</text>';
   g.addEventListener('click',()=>{fVille.value=m.code;render();$('#toolCard').scrollIntoView({behavior:'smooth',block:'nearest'});});mk.appendChild(g);});}
 function applyI18n(){document.documentElement.lang=lang;const t=T[lang];
-  $$('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(t[k]!==undefined)e.textContent=t[k];});
+  $$('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(t[k]!==undefined)e.textContent=t[k].replace('{d}',RELEVE[lang]);});
   $$('[data-i18n-ph]').forEach(e=>{const k=e.getAttribute('data-i18n-ph');if(t[k]!==undefined)e.placeholder=t[k];});}
-function setLang(l){lang=l;$$('#langsw button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-lang')===l));
+function setLang(l){lang=l;$('#allFlights').innerHTML=tableHtml(l);$('#faq').innerHTML=faqHtml(l);$$('#langsw button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-lang')===l));
   applyI18n();buildVilleSelect();buildJourSelect();buildMarkers();render();}
 $$('#langsw button').forEach(b=>b.onclick=()=>setLang(b.getAttribute('data-lang')));
 fVille.onchange=render;fJour.onchange=render;$('#reset').onclick=()=>{fVille.value="";fJour.value="";render();};
+$('#legend').hidden=FLIGHTS.every(f=>f.st==='ok');
 setLang('fr');
 
 // email gate + devis (mailto hello@kerkyra.fr)
@@ -578,7 +660,9 @@ const devis=$('#devis');function openDevis(e){if(e)e.preventDefault();devis.clas
 $('#openDevis').onclick=openDevis;$('#topDevis').onclick=openDevis;$('#devisClose').onclick=()=>devis.classList.add('hidden');
 devis.addEventListener('click',e=>{if(e.target===devis)devis.classList.add('hidden');});
 $('#dSend').onclick=()=>{const ml=$('#dMail').value.trim();if(!valid(ml)){$('#derr').textContent=T[lang].dErr;return;}$('#derr').textContent="";
-  const body=encodeURIComponent("Nom: "+$('#dNom').value+"\nEmail: "+ml+"\nDates: "+$('#dDates').value+"\nPax: "+$('#dPax').value+"\n\n"+$('#dMsg').value);
+  const text="Nom: "+$('#dNom').value+"\nEmail: "+ml+"\nDates: "+$('#dDates').value+"\nPax: "+$('#dPax').value+"\n\n"+$('#dMsg').value,body=encodeURIComponent(text);
+  $('#dSent').classList.remove('hidden');$('#dCopy').textContent=T[lang].copyBtn;
+  $('#dCopy').onclick=()=>navigator.clipboard.writeText(text).then(()=>{$('#dCopy').textContent=T[lang].copied;}).catch(()=>{$('#dMsg').value=text;$('#dMsg').select();});
   window.location.href="mailto:hello@kerkyra.fr?subject="+encodeURIComponent(T[lang].mailDevisSubj)+"&body="+body;};
 
 // CARROUSEL ACTIVITÉS (bloc devis) : défilement automatique de la gauche vers la droite, swipe tactile, pastilles
@@ -602,6 +686,7 @@ $('#dSend').onclick=()=>{const ml=$('#dMail').value.trim();if(!valid(ml)){$('#de
   view.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;stopAuto();},{passive:true});
   view.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;
     if(dx>40)nextSlide();else if(dx<-40)prevSlide();restartAuto();},{passive:true});
+  view.addEventListener('touchcancel',()=>{touchX=null;restartAuto();},{passive:true});
   // pause au survol, souris uniquement (un tap tactile ne doit pas figer le défilement)
   view.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stopAuto();});view.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')restartAuto();});
   markDots();restartAuto();
